@@ -1,0 +1,20 @@
+2026-11-30 20:54:28,021 [INFO] price_shadow — 시작 20261130 pm · 대상 502행/417종목
+2026-11-30 20:55:44,249 [INFO] price_shadow — 진행 50/417종목 · 76초 · KIS 호출 100 · fdr폴백 0 · 실패 0
+2026-11-30 20:56:57,001 [INFO] price_shadow — 진행 100/417종목 · 148초 · KIS 호출 198 · fdr폴백 0 · 실패 0
+2026-11-30 20:58:11,260 [INFO] price_shadow — 진행 150/417종목 · 223초 · KIS 호출 298 · fdr폴백 0 · 실패 0
+2026-11-30 20:59:26,498 [INFO] price_shadow — 진행 200/417종목 · 298초 · KIS 호출 398 · fdr폴백 0 · 실패 0
+2026-11-30 21:00:40,711 [INFO] price_shadow — 진행 250/417종목 · 372초 · KIS 호출 498 · fdr폴백 0 · 실패 0
+2026-11-30 21:01:55,151 [INFO] price_shadow — 진행 300/417종목 · 447초 · KIS 호출 598 · fdr폴백 0 · 실패 0
+2026-11-30 21:03:11,235 [INFO] price_shadow — 진행 350/417종목 · 523초 · KIS 호출 698 · fdr폴백 0 · 실패 0
+2026-11-30 21:04:25,787 [INFO] price_shadow — 진행 400/417종목 · 597초 · KIS 호출 798 · fdr폴백 0 · 실패 0
+2026-11-30 21:05:00,435 [WARNING] price_shadow — OHLC 저장 실패 (OperationalError: database is locked) — daily_ohlc 단계가 다시 받는다
+2026-11-30 21:05:00,435 [ERROR] price_shadow — shadow 실패: database is locked
+Traceback (most recent call last):
+  File "/home/runner/work/alpharadar/alpharadar/price_shadow.py", line 320, in main
+    run(ar, db)
+  File "/home/runner/work/alpharadar/alpharadar/price_shadow.py", line 227, in run
+    return _run(ar, db, now)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/alpharadar/alpharadar/price_shadow.py", line 289, in _run
+    con.execute("DELETE FROM price_shadow_j WHERE scan_date=? AND run_type=?", (sd, rt))
+sqlite3.OperationalError: database is locked
