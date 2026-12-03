@@ -1,0 +1,3 @@
+2026-12-03 21:22:18,219 [INFO] stockcard — DB: data/scores_history.db
+2026-12-03 21:22:18,230 [INFO] stockcard — 대상 16종목 (스캔 15 + watchlist 전용 1) | 20261204 라벨=am
+2026-12-03 21:22:41,205 [INFO] stockcard — 수급 적재: 16종목 (실패 0) | 신규 9 · 갱신 1383 · 무시 0
