@@ -1,0 +1,3 @@
+2026-12-07 21:34:23,602 [INFO] daily_ohlc — 시작 20261124~20261208 · shadow 363 · watchlist 1 · briefing 8 · sent 60 · unfinal 363 · 합집합 390 · 조회 27
+2026-12-07 21:34:36,215 [INFO] daily_ohlc — 조회 29 · kis_j 29 · fdr폴백 0 · 실패 0 · KIS 호출 29 · 13초
+2026-12-07 21:34:36,215 [INFO] daily_ohlc — OHLC 확정 전환 0행 · first_close 불일치 0 · 신규 29 · 확정값 변경 0
