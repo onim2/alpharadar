@@ -235,6 +235,44 @@ def test_대상은_런을_가리지_않는다(db, tmp_path):
     assert only_am == ["000660", "115440"]
 
 
+def _sent(rows):
+    with ar._conn() as con:
+        con.execute("CREATE TABLE IF NOT EXISTS sent_history (ticker, send_date, grade, score, run_type)")
+        con.executemany("INSERT INTO sent_history VALUES (?,?,'참고',50,?)", rows)
+
+
+def test_최근_발송_종목은_발송일_5개_창(db):
+    _sent([("000001", "20261127", "pm"),                         # 6번째 발송일 — 창 밖
+           ("000002", "20261202", "am"), ("000003", "20261203", "pm"), ("000004", "20261204", "am"),
+           ("000005", "20261207", "pm"), ("6", "20261208", "am"),
+           ("000007", "20261209", "am")])                          # 기준일 뒤 — 넣지 않는다
+    got = sc.recent_sent_targets("20261208", 5)
+    assert sorted(got) == ["000002", "000003", "000004", "000005", "000006"]
+    assert sc.recent_sent_targets("20261208", 0) == []
+
+
+def test_수급_적재만_최근_발송을_더하고_카드_대상은_그대로(db, tmp_path, monkeypatch):
+    import stockcard_flow as sf
+    with ar._conn() as con:
+        con.execute("CREATE TABLE scan_results (scan_date TEXT, ticker TEXT, run_type TEXT)")
+        con.execute("INSERT INTO scan_results VALUES ('20261208','000010','am')")
+    _sent([("000010", "20261208", "am"), ("000020", "20261204", "pm")])   # 000020 은 스캔에서 빠짐
+    w = tmp_path / "w.txt"
+    w.write_text("115440\n", encoding="utf-8")
+    monkeypatch.setattr(sc, "load_config", lambda: {"stockcard": {"watchlist_path": str(w)}})
+    seen = {}
+    monkeypatch.setattr(sf, "collect", lambda tickers, **k: seen.setdefault("t", tickers))
+    sf.main(["--date", "20261208", "--run-type", "am", "--db", str(db)])
+    assert seen["t"] == ["000010", "000020", "115440"]
+    cards, _ = sc.resolve_targets("20261208", None, w)
+    assert cards == ["000010", "115440"], "차트·카드 대상은 넓히지 않는다"
+    seen.clear()
+    monkeypatch.setattr(sc, "load_config", lambda: {"stockcard": {"watchlist_path": str(w),
+                                                                  "flow": {"recent_sent_days": 0}}})
+    sf.main(["--date", "20261208", "--run-type", "am", "--db", str(db)])
+    assert seen["t"] == ["000010", "115440"], "0 이면 끈다"
+
+
 def test_저장소_watchlist에_우리넷이_있다():
     """첫 검증 표본이 풀 밖 종목이라 watchlist 없이는 카드가 나오지 않는다."""
     assert "115440" in sc.load_watchlist("data/watchlist.txt")

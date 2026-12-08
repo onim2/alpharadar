@@ -253,6 +253,9 @@ stockcard:
     # 응답이 30일치를 주므로 새로 편입된 종목이 첫 카드에서 30일 이력을 갖는다
     # — 소급 채움이 필요 없다.
     max_rows: 30
+    # 최근 N거래일 발송 종목을 적재 대상에 더한다(스캔에서 빠진 뒤의 수급, briefing_feed 용).
+    # 0 이면 끈다. 실측 추가 9~20종목/런, 종목당 KIS 1콜 (handoff 20261208)
+    recent_sent_days: 5
 
   chart:
     enabled: true

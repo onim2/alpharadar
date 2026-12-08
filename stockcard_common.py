@@ -165,6 +165,27 @@ def scan_targets(scan_date: str, run_type: str | None = None) -> list[str]:
     return [str(r[0]).zfill(6) for r in rows]
 
 
+def recent_sent_targets(scan_date: str, days: int = 5) -> list[str]:
+    """최근 days 거래일(scan_date 포함) 발송 종목. 수급 적재 대상 보강용(handoff 20261208).
+
+    briefing_feed 의 flow_days_after 는 발송 뒤 수급이 필요한데, 스캔 유니버스에서 빠진 종목은
+    scan_targets 에 안 잡혀 수집이 끊긴다(12/8 am 글로벌텍스프리). 거래일은 발송이 있었던 날짜로
+    센다 — 발송 없는 거래일이 끼면 창이 더 뒤로 늘어날 뿐이라 피드의 5거래일 창을 항상 덮는다.
+    """
+    if days <= 0:
+        return []
+    try:
+        with ar._conn() as con:
+            rows = con.execute(
+                "SELECT DISTINCT ticker FROM sent_history WHERE send_date IN ("
+                " SELECT DISTINCT send_date FROM sent_history WHERE send_date <= ?"
+                " ORDER BY send_date DESC LIMIT ?)", (scan_date, int(days))).fetchall()
+    except Exception as e:
+        logger().warning(f"sent_history 조회 실패: {type(e).__name__}: {e}")
+        return []
+    return [str(r[0]).zfill(6) for r in rows]
+
+
 def resolve_targets(scan_date: str, run_type: str | None = None,
                     watchlist_path=None) -> tuple[list[str], dict]:
     """카드 대상 = 스캔 통과 종목 ∪ watchlist.
