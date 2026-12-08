@@ -248,14 +248,23 @@ def _store_ohlc(ar, db, sink, now):
 
 
 def _run(ar, db, now=None):
-    import pandas as pd
     cfg = ar.load_config()
     fcfg = cfg["filter"]
     scfg = cfg.get("scoring", {}) or {}
     ocfg = scfg.get("overheat_penalty", {}) or {}
     w_tech = scfg.get("w_tech", scfg.get("w1", 0.35))      # run_step3 와 같은 읽기
     w_cross = scfg.get("w_cross", scfg.get("w3", 0.35))
+    # 쓰기 예외에도 접속을 닫는다. 열린 쓰기 트랜잭션(DELETE 뒤 미커밋)이 남으면 run() 의 finally 가
+    # 하는 OHLC 저장까지 같은 프로세스 안에서 locked 로 실패한다(12/4 저녁 런).
     con = sqlite3.connect(db)
+    try:
+        return _run_con(ar, con, now, fcfg, ocfg, w_tech, w_cross)
+    finally:
+        con.close()
+
+
+def _run_con(ar, con, now, fcfg, ocfg, w_tech, w_cross):
+    import pandas as pd
     con.executescript(SCHEMA)
     sd, rt, tg = targets(con)
     if not sd:
@@ -290,7 +299,6 @@ def _run(ar, db, now=None):
     have = [r[1] for r in con.execute("PRAGMA table_info(price_shadow_j)")]
     out[[c for c in have if c in out.columns]].to_sql("price_shadow_j", con, if_exists="append", index=False)
     con.commit()
-    con.close()
 
     n_tk = len(cache)
     fb = n_src["fdr"] + n_src[None]
