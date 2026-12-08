@@ -351,6 +351,20 @@ jobs:
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=⚠️ daily OHLC(J) 단계 실패(제한시간·강제 종료) — 스캔·발송 영향 없음, 다음 런이 다시 받는다" || true
 
+      # 장 전 브리핑용 3일 추적표. DB 는 읽기만 하고 data/briefing_feed.json 을 써서 아래 커밋에 싣는다.
+      # Daily OHLC 뒤에 둔다 — 아침 런이 전일 봉을 확정시킨 뒤라야 ret_since 가 최신 확정 종가를 쓴다.
+      # 실패해도 넘어간다(스크립트가 경고만 남기고 0 으로 끝남). 텔레그램 메시지와 무관.
+      - name: Briefing feed
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          BRIEFING_FEED_ALLOW_LIVE: '1'
+        run: |
+          ARGS=""
+          if [ -n "$SLOT_TYPE" ]; then ARGS="--date $SLOT_DATE --run-type $SLOT_TYPE"; fi
+          python briefing_feed.py $ARGS
+
       # shadow 행은 위 커밋 뒤에 생기므로 따로 커밋한다. 방식은 위와 같다(rebase 재시도,
       # DB 충돌이면 조용히 고르지 않고 중단). 실패해도 스캔 결과는 이미 푸시돼 있다.
       - name: Commit price shadow
@@ -380,6 +394,7 @@ jobs:
           fi
           git add data/logs/price_shadow_*.log    2>/dev/null || true
           git add data/logs/daily_ohlc_*.log      2>/dev/null || true
+          git add data/briefing_feed.json         2>/dev/null || true
           if git diff --staged --quiet; then
             echo "커밋할 shadow 변경 없음"
             exit 0
