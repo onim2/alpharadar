@@ -3644,12 +3644,14 @@ def run_step4(results,cfg,date=None,dry_run=False,run_type=None,regime=None):
     # (재계산 −8.3%p, 승 2/17)로 역방향이라 정렬에서 뺐다(함수도 삭제, git 이력 참조).
     # 예전 (watch_n, watch_gap) 정렬은 일자내 IC 가 단타 0 · 장기 음(−)이었다.
     to_send.sort(key=send_sort_key, reverse=True)
-    # 장세 꼬리표(handoff 20261208 5번). 요동 판정 런에서만 '당일 +5% 이상 또는 이격 105 초과' 종목에
-    # ⚠추격주의를 붙이고 꼬리표 없는 종목 뒤로 보낸다(묶음 안은 위 정렬 그대로). 표시와 순서만 —
+    # 장세 꼬리표(handoff 20261208 5번). 요동 판정 런의 '당일 +5% 이상 또는 이격 105 초과' 종목을
+    # regime_tags 에 기록한다. 근거 표가 pool_history 봉 혼재로 미확정이라(market_regime docstring)
+    # 메시지 표시·순서 변경은 regime.tag_enabled(기본 false)일 때만 — 켜면 ⚠추격주의를 붙이고 뒤로 보낸다.
     # 발송 집합 불변. 실패해도 발송은 그대로 나간다.
-    chase_tagged = []
+    chase_record, chase_tagged = [], []
     try:
         import market_regime
+        chase_record = market_regime.chase_list(to_send, regime)
         chase_tagged = market_regime.apply_tags(to_send, regime)
     except Exception as e:
         logger.warning(f"장세 꼬리표 생략 ({type(e).__name__}: {e})")
@@ -3796,7 +3798,7 @@ def run_step4(results,cfg,date=None,dry_run=False,run_type=None,regime=None):
         try:
             import market_regime
             with _conn() as con:
-                market_regime.save(con, regime, scan_date, run_type, chase_tagged,
+                market_regime.save(con, regime, scan_date, run_type, chase_record,
                                    datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S"))
         except Exception as e:
             logger.warning(f"장세 기록 실패 ({type(e).__name__}: {e}) — 발송 영향 없음")

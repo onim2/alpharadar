@@ -9,7 +9,7 @@ import alpharadar as ar
 import market_regime as mr
 from tests.test_flow_missing import _res, tmp_db  # noqa: F401  (픽스처 재사용)
 
-CFG = {"regime": {"cut_low": 1.79, "cut_high": 2.21}}
+CFG = {"regime": {}}          # 기본값 사용
 
 
 @pytest.mark.parametrize("turb,want", [(0.5, "잔잔"), (1.79, "잔잔"), (1.7901, "보통"), (2.21, "보통"),
@@ -88,10 +88,39 @@ def test_non_volatile_message_identical_except_header_line(tmp_db, capsys, monke
     assert got.replace(line, "") == base
 
 
-def test_tag_switch_off_keeps_header_only(tmp_db, capsys, monkeypatch):
+def test_defaults_are_provisional_cuts_and_tags_record_only():
+    assert (mr.DEFAULTS["cut_low"], mr.DEFAULTS["cut_high"], mr.DEFAULTS["tag_enabled"]) == (2.13, 2.73, False)
+    import yaml
+    rc = mr.cfg_of(yaml.safe_load(open("config.yaml", encoding="utf-8")))
+    assert (rc["cut_low"], rc["cut_high"], rc["tag_enabled"]) == (2.13, 2.73, False)
+    assert mr.classify(2.13, 2.13, 2.73) == "잔잔" and mr.classify(2.74, 2.13, 2.73) == "요동"
+
+
+def test_tag_off_volatile_message_identical_except_header(tmp_db, capsys, monkeypatch):
     base = run4(RESULTS, capsys, monkeypatch, None)
     got = run4(RESULTS, capsys, monkeypatch, reg("요동", tag_enabled=False))
-    assert "⚠추격주의" not in got and order(got) == order(base)
+    line = "장세: 요동 (전 종목 등락폭 중앙 3.3%, 5일 평균 2.9%)\n"
+    assert line in got and "⚠추격주의" not in got
+    assert got.replace(line, "") == base, "표시·순서 변경 없음"
+
+
+def test_tag_off_still_records_chase_tickers(tmp_db, monkeypatch):
+    """실발송 경로(dry_run=False)에서 꼬리표는 표시 없이 regime_tags 에만 남는다."""
+    monkeypatch.setattr(ar, "get_watch_history", lambda tickers, d: {})
+    sent = []
+    class TG:
+        def send_many(self, msgs):
+            sent.extend(msgs)
+            return [True] * len(msgs)
+    monkeypatch.setattr(ar, "TelegramClient", TG)
+    cfg = {"grade": {"min_display_score": 45}, "scoring": {}}
+    ar.run_step4([dict(r) for r in RESULTS], cfg, date="20261208", dry_run=False, run_type="am",
+                 regime=reg("요동", tag_enabled=False))
+    assert not any("⚠추격주의" in m for m in sent)
+    with sqlite3.connect(tmp_db) as c:
+        tags = sorted(r[0] for r in c.execute("SELECT ticker FROM regime_tags WHERE tag='추격주의'"))
+        assert c.execute("SELECT regime FROM market_regime").fetchone()[0] == "요동"
+    assert tags == ["111111", "222222"]
 
 
 def test_regime_disabled_builds_nothing():

@@ -2,11 +2,18 @@
 
 장세 = 그 런의 Step 0 유효 유니버스 전 종목 등락률(그 런이 쓰는 마지막 봉: 아침=전일, 저녁=당일)로
   turb = median(|change_pct|), dirn = median(change_pct)
-  turb ≤ cut_low 잔잔 / ≤ cut_high 보통 / 초과 요동   (config regime.cut_low·cut_high, 기본 1.79·2.21)
+  turb ≤ cut_low 잔잔 / ≤ cut_high 보통 / 초과 요동   (config regime.cut_low·cut_high)
 
-근거(12/8 검정, 8/13 이후 같은 날 비교, pool_history 표본 기준, 14~23일 — 방향 확인 수준):
-  요동 장세에서 '당일 +5% 이상'(−3.24%p, 낙폭 4.11%p 더 깊음)과 '이격 105 초과'(−1.90%p)만 뒤처졌다.
-  잔잔 장세에서는 둘 다 뒤처지지 않았다. 그래서 요동 판정 런에서만 ⚠추격주의를 붙이고 뒤로 보낸다.
+경계 2.13 / 2.73 은 **잠정값**(2026-12-08 결정): 유니버스 전체 turb(fdr_close_snapshot 연속 종가,
+10/27~12/7 29일)의 3분위 경계다. 유니버스 자료가 60일 쌓이면 이 계열로 장세를 나눠 검정을 다시 하고 정한다.
+
+꼬리표 근거는 **미확정**이다. 12/8 전달문 5번 근거 표(요동 장세에서 '당일 +5% 이상' −3.24%p,
+'이격 105 초과' −1.90%p 열세)는 pool_history 표본으로 장세를 나눴는데, pool_history 는 run_type 이 없고
+PK 가 (scan_date, ticker, stage)라 같은 날짜 안에 아침 런(전일 봉)과 저녁 런(당일 봉) 행이 섞인다
+(12/8 실측: 당일 봉 59%·전일 봉 32%). 그래서 그 장세 구분은 이 모듈의 값(런이 쓴 봉 하나·전 종목)과
+계열이 다르고(같은 구간 19/29일) 근거 표도 다시 내야 한다. 그때까지 꼬리표는 regime_tags 에 **기록만**
+하고(요동 런마다), 메시지 표시·순서 변경은 regime.tag_enabled(기본 false)를 켤 때만 한다.
+헤더의 장세 한 줄은 표시한다 — 사실 기술이고 순서를 바꾸지 않는다.
 
 turb_5d 는 봉 날짜 기준 최근 5개(이번 포함) turb 평균이다. 아침 런과 전날 저녁 런은 같은 봉을 보므로
 런이 아니라 봉 날짜로 센다. 5개가 안 되면 있는 만큼의 평균과 개수를 같이 둔다.
@@ -20,7 +27,7 @@ import sqlite3
 from collections import Counter
 from statistics import median
 
-DEFAULTS = {"enabled": True, "tag_enabled": True, "cut_low": 1.79, "cut_high": 2.21,
+DEFAULTS = {"enabled": True, "tag_enabled": False, "cut_low": 2.13, "cut_high": 2.73,
             "chase_change_pct": 5.0, "chase_disparity": 105.0}
 TAG = "추격주의"
 
@@ -117,16 +124,26 @@ def is_chase(r, reg) -> bool:
     return (ch is not None and ch >= reg["chase_change_pct"]) or (dp is not None and dp > reg["chase_disparity"])
 
 
-def apply_tags(to_send: list, reg: dict | None) -> list:
-    """요동 판정이고 꼬리표가 켜져 있으면 추격주의 종목에 표시하고 꼬리표 없는 종목 뒤로 보낸다.
-    묶음 안의 순서는 들어온 순서(순매수 일수순) 그대로 — 안정 분할. 표시한 종목 코드 목록을 돌려준다."""
-    if not reg or reg.get("regime") != "요동" or not reg.get("tag_enabled"):
+def chase_list(to_send: list, reg: dict | None) -> list:
+    """요동 판정 런의 추격주의 대상 종목 코드(기록용). 표시 여부와 무관하다."""
+    if not reg or reg.get("regime") != "요동":
         return []
-    tagged = [r for r in to_send if is_chase(r, reg)]
-    for r in tagged:
-        r["chase_tag"] = True
-    to_send[:] = [r for r in to_send if not r.get("chase_tag")] + tagged
-    return [r["ticker"] for r in tagged]
+    return [r["ticker"] for r in to_send if is_chase(r, reg)]
+
+
+def apply_tags(to_send: list, reg: dict | None) -> list:
+    """tag_enabled 일 때만: 추격주의 종목에 표시하고 꼬리표 없는 종목 뒤로 보낸다.
+    묶음 안의 순서는 들어온 순서(순매수 일수순) 그대로 — 안정 분할. 표시한 종목 코드 목록을 돌려준다."""
+    if not reg or not reg.get("tag_enabled"):
+        return []
+    codes = set(chase_list(to_send, reg))
+    if not codes:
+        return []
+    for r in to_send:
+        if r["ticker"] in codes:
+            r["chase_tag"] = True
+    to_send[:] = [r for r in to_send if not r.get("chase_tag")] + [r for r in to_send if r.get("chase_tag")]
+    return [r["ticker"] for r in to_send if r.get("chase_tag")]
 
 
 def header_line(reg: dict | None) -> str:
