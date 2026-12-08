@@ -75,6 +75,11 @@ data/cache/*.pkl.tmp
 data/logs/*.log.old
 data/logs/*.gz
 
+# sqlite 보조 파일 — 쓰기 도중 강제 종료되면 남는다(12/8 확인). DB 본체만 추적한다.
+data/scores_history.db-journal
+data/scores_history.db-wal
+data/scores_history.db-shm
+
 # ─────────────────────────────────────────────────────
 # 자동 커밋 대상 (위 패턴에 안 걸리므로 트래킹됨):
 #   data/cache/dart_sector_map.pkl
