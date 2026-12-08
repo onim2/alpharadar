@@ -3599,6 +3599,12 @@ def run_step3(pool_b,precomputed,cfg,date):
 def _esc(text: str) -> str:
     return str(text).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
 
+def send_sort_key(r):
+    """발송 목록 정렬 키(reverse=True 로 쓴다). 순매수 일수 → 총점 → 관찰 횟수, 수급 결측은 맨 뒤."""
+    nbd = r.get("net_buy_days")
+    return (-1 if nbd is None else nbd, r["score"], r["watch_n"])
+
+
 def run_step4(results,cfg,date=None,dry_run=False,run_type=None):
     # 발송 날짜는 스캔이 쓴 날짜와 같아야 한다. 예전에는 여기서 today_kst()를 따로
     # 계산해, 런이 KST 자정을 넘기면 save_scan_results가 쓴 scan_date와 하루 어긋났다.
@@ -3623,16 +3629,21 @@ def run_step4(results,cfg,date=None,dry_run=False,run_type=None):
     for r in to_send:
         n, since, gap = watch.get(r["ticker"], (0, 0, None))
         r["watch_n"], r["watch_since"], r["watch_gap"] = n, since, gap
-    # D점수 → 총점 → 관찰 횟수. 2026-10-17 재검정(outcomes 8/13~9/29, 일자내)에서
-    # D만 양의 IC 였고(fwd10 +0.21, 날짜·종목 최신행 기준 재계산 +0.11·양 16/30 — 약하다),
+    # 순매수 일수 → 총점 → 관찰 횟수. 2026-12-08 재검정(발송분 11/5~11/30, 정규장 종가
+    # daily_ohlc_j, 런 단위 단면 36개, 5일 보유)에서 정렬 키별 5일 수익 순위상관 평균은
+    # D점수 +0.001(양 17/36), 순매수 일수 +0.071(양 23/36), 종합점수 +0.060(양 23/36).
+    # 상위 절반 − 하위 절반: D +0.51%p(16/36), 순매수 일수 +3.44%p(25/34), 종합 +1.92%p(25/36).
+    # 같은 단면 짝 비교로 순매수 일수 정렬이 D 정렬보다 +2.49%p, 34회 중 21회 우세.
+    # 단면이 서로 겹치므로(아침·저녁, 5일 창) 방향 확인 수준 — 1월 초 재검정에서 다시 본다.
+    # 수급 결측(None = KIS 조회 실패)은 −1 로 맨 뒤에 둔다. 0일(실제로 순매수 없음)과 구분한다.
+    # 표시 순서만 바뀐다 — 발송 집합·점수·게이트 불변.
+    #
+    # [12/8 재검정으로 교체] 이전 근거(10/17): D점수 → 총점 → 관찰 횟수. outcomes 8/13~9/29
+    # 일자내에서 D만 양의 IC 였다(fwd10 +0.21, 날짜·종목 최신행 기준 재계산 +0.11·양 16/30 — 약하다).
     # 9/11 진입 후보 규칙(이격 92~103·순매수 3일+·RSI≤45)은 후보 vs 비후보 fwd10 −11.0%p
     # (재계산 −8.3%p, 승 2/17)로 역방향이라 정렬에서 뺐다(함수도 삭제, git 이력 참조).
-    # D는 수급만의 점수가 아니다 — 소스 기본점(both 50/a 30/b 20)+거래량·관심 기울기·섹터·
-    # n_accel − 과열 감점이고, 수급 일수 가점은 최대 10점이다. 수급 결측이면 그 가점만 빠진다
-    # (D가 0이 되지 않으므로 결측 종목이 꼭 뒤로 가지는 않는다).
-    # 표시 순서만 바뀐다 — 발송 집합·점수·게이트 불변.
     # 예전 (watch_n, watch_gap) 정렬은 일자내 IC 가 단타 0 · 장기 음(−)이었다.
-    to_send.sort(key=lambda r: (r.get("d") or 0, r["score"], r["watch_n"]), reverse=True)
+    to_send.sort(key=send_sort_key, reverse=True)
 
     def fmt(i,r):
         tier_icon={"large":"[대형]","mid":"[중형]","small":"[소형]"}.get(r.get("cap_tier","large"),"[?]")
@@ -3735,7 +3746,7 @@ def run_step4(results,cfg,date=None,dry_run=False,run_type=None):
         f"<i>매수 신호 아님. 차트·수급 확인 후 판단하세요.</i>"))
     if to_send:
         # 정렬 기준을 밝혀둔다. 번호가 총점순이 아니므로 적어두지 않으면 순서를 오해한다.
-        order = "D점수순 → 총점순"
+        order = "순매수 일수순 → 총점순"
         lines = [f"<b>관찰 종목</b>  <i>— {order}</i>",
                  "━━━━━━━━━━━━━━━━━━━━"]
         # 등급을 없애면서 상세 블록까지 같이 떨어져 나갔었다. 상세는 등급에 딸린 것이
