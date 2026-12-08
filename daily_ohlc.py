@@ -327,6 +327,16 @@ def target_sets(con, cfg, now):
                        con.execute("SELECT DISTINCT ticker FROM sent_history WHERE send_date>=?", (since,))}
     except sqlite3.OperationalError:
         out["sent"] = set()
+    # largecap_zone 은 표본이 아니라 전수 기록이고 value(거래대금)를 여기서 받은 확정 봉으로 채운다.
+    # value 가 빈 행의 종목은 빠짐없이 받는다 — 빠지면 그 행의 value 는 영영 빈다(handoff 20261208 4번).
+    # 수집 창(fetch_days) 밖 행은 받아도 그 봉이 없으므로 넣지 않는다(largecap_zone --step fill 이 경고).
+    fetch_lo = (now - timedelta(days=int(dc.get("fetch_days", 14)))).strftime("%Y%m%d")
+    try:
+        out["lc"] = {str(r[0]).zfill(6) for r in
+                     con.execute("SELECT DISTINCT ticker FROM largecap_zone WHERE value IS NULL AND bar_date>=?",
+                                 (fetch_lo,))}
+    except sqlite3.OperationalError:
+        out["lc"] = set()
     lo = (now - timedelta(days=int(dc.get("refetch_unfinal_days", 7)))).strftime("%Y%m%d")
     out["unfinal"] = {r[0] for r in con.execute(f"SELECT DISTINCT ticker FROM {TABLE} WHERE is_final=0 "
                                                 f"AND date>=?", (lo,)) if r[0] not in INDICES}

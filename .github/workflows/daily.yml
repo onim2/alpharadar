@@ -108,6 +108,10 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      # 이 런의 시작 시각. largecap_zone 이 data/cache 의 pkl 이 이번 런에서 쓰였는지 수정 시각으로 확인한다.
+      - name: Mark run start
+        run: echo "RUN_T0=$(date +%s)" >> "$GITHUB_ENV"
+
       # 회차와 회차 날짜를 정해 SLOT_TYPE·SLOT_DATE 로 넘긴다. 스케줄 런은 어느 크론이
       # 쐈는지(github.event.schedule), 수동 실행은 slot 입력으로. 둘 다 없으면 빈 값 —
       # alpharadar.py 가 실행 시각으로 판정하고 '회차 폴백' 경고를 남긴다.
@@ -191,6 +195,20 @@ jobs:
           fi
           echo "실행 인자: python alpharadar.py $ARGS"
           python alpharadar.py $ARGS
+
+      # 대형주 강세 구간 기록(handoff 20261208 4번). 본 런이 남긴 universe/pool_a pkl 로 Step 2 판정을
+      # 다시 돌려 대형·disp_upper 전수를 largecap_zone 에 넣는다. 기록만 — 발송·점수 무관, 실패해도 넘어간다.
+      # 아래 Track forward outcomes 가 origin 'lc' 로 추적하고, 커밋 단계가 DB 와 함께 싣는다.
+      - name: Record largecap zone
+        if: success() && github.event.inputs.dry_run != 'true'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          LARGECAP_ZONE_ALLOW_LIVE_DB: '1'
+        run: |
+          ARGS=""
+          if [ -n "$SLOT_TYPE" ]; then ARGS="--date $SLOT_DATE --run-type $SLOT_TYPE"; fi
+          python largecap_zone.py --step record $ARGS
 
       - name: Track forward outcomes
         if: success()
@@ -350,6 +368,15 @@ jobs:
           curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=⚠️ daily OHLC(J) 단계 실패(제한시간·강제 종료) — 스캔·발송 영향 없음, 다음 런이 다시 받는다" || true
+
+      # largecap_zone.value(거래대금)를 Daily OHLC 가 받은 KIS J 확정 봉으로 채운다. 피드보다 앞이어야 한다.
+      - name: Fill largecap zone value
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          LARGECAP_ZONE_ALLOW_LIVE_DB: '1'
+        run: python largecap_zone.py --step fill
 
       # 장 전 브리핑용 3일 추적표. DB 는 읽기만 하고 data/briefing_feed.json 을 써서 아래 커밋에 싣는다.
       # Daily OHLC 뒤에 둔다 — 아침 런이 전일 봉을 확정시킨 뒤라야 ret_since 가 최신 확정 종가를 쓴다.
