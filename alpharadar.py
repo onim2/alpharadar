@@ -3605,7 +3605,7 @@ def send_sort_key(r):
     return (-1 if nbd is None else nbd, r["score"], r["watch_n"])
 
 
-def run_step4(results,cfg,date=None,dry_run=False,run_type=None):
+def run_step4(results,cfg,date=None,dry_run=False,run_type=None,regime=None):
     # 발송 날짜는 스캔이 쓴 날짜와 같아야 한다. 예전에는 여기서 today_kst()를 따로
     # 계산해, 런이 KST 자정을 넘기면 save_scan_results가 쓴 scan_date와 하루 어긋났다.
     # 실측: 발송 점수가 그날 스캔에 존재하지 않는 기록 128건, 그중 51건은 정확히
@@ -3644,6 +3644,15 @@ def run_step4(results,cfg,date=None,dry_run=False,run_type=None):
     # (재계산 −8.3%p, 승 2/17)로 역방향이라 정렬에서 뺐다(함수도 삭제, git 이력 참조).
     # 예전 (watch_n, watch_gap) 정렬은 일자내 IC 가 단타 0 · 장기 음(−)이었다.
     to_send.sort(key=send_sort_key, reverse=True)
+    # 장세 꼬리표(handoff 20261208 5번). 요동 판정 런에서만 '당일 +5% 이상 또는 이격 105 초과' 종목에
+    # ⚠추격주의를 붙이고 꼬리표 없는 종목 뒤로 보낸다(묶음 안은 위 정렬 그대로). 표시와 순서만 —
+    # 발송 집합 불변. 실패해도 발송은 그대로 나간다.
+    chase_tagged = []
+    try:
+        import market_regime
+        chase_tagged = market_regime.apply_tags(to_send, regime)
+    except Exception as e:
+        logger.warning(f"장세 꼬리표 생략 ({type(e).__name__}: {e})")
 
     def fmt(i,r):
         tier_icon={"large":"[대형]","mid":"[중형]","small":"[소형]"}.get(r.get("cap_tier","large"),"[?]")
@@ -3716,7 +3725,7 @@ def run_step4(results,cfg,date=None,dry_run=False,run_type=None):
                    + ("..." if len(dart_title)>45 else "")) if dart_title else ""
 
         return (
-            f"\n\n<b>{i}. {_esc(r['name'])} ({r['ticker']})</b>\n"
+            f"\n\n<b>{i}. {_esc(r['name'])} ({r['ticker']})</b>{'  ⚠추격주의' if r.get('chase_tag') else ''}\n"
             f"   {_esc(r['sector'])}  {tier_icon}{rating_str}  |  💵 {price_str}\n"
             f"   🏦 기관 {inst_str}  |  🌏 외인 {foreign_str}  ({nbd_str}){retail_tag}\n"
             f"   📊 BB {bb:.0f}% {bb_label}  |  RSI {rsi:.0f} {rsi_label}{vol_line}\n"
@@ -3739,14 +3748,20 @@ def run_step4(results,cfg,date=None,dry_run=False,run_type=None):
             s += f" · {gap}일 만에 재등장"
         return s
 
+    try:
+        import market_regime
+        regime_line = market_regime.header_line(regime)
+    except Exception:
+        regime_line = ""
     msg_items = []
     msg_items.append(("header",
         f"📡 <b>AlphaRadar 관망 리스트</b>\n📅 {now}\n━━━━━━━━━━━━━━━━━━━━\n"
         f"탐지 {detected}종목 → 발송 {len(to_send)}종목  (기준 {min_score}점 이상)\n"
-        f"<i>매수 신호 아님. 차트·수급 확인 후 판단하세요.</i>"))
+        + (f"{_esc(regime_line)}\n" if regime_line else "")
+        + f"<i>매수 신호 아님. 차트·수급 확인 후 판단하세요.</i>"))
     if to_send:
         # 정렬 기준을 밝혀둔다. 번호가 총점순이 아니므로 적어두지 않으면 순서를 오해한다.
-        order = "순매수 일수순 → 총점순"
+        order = "순매수 일수순 → 총점순" + (" (⚠추격주의는 뒤로)" if chase_tagged else "")
         lines = [f"<b>관찰 종목</b>  <i>— {order}</i>",
                  "━━━━━━━━━━━━━━━━━━━━"]
         # 등급을 없애면서 상세 블록까지 같이 떨어져 나갔었다. 상세는 등급에 딸린 것이
@@ -3775,6 +3790,16 @@ def run_step4(results,cfg,date=None,dry_run=False,run_type=None):
     msg_items.append(("sector", "\n".join(sl)))
 
     msgs = [m for _, m in msg_items]
+
+    # 장세·꼬리표 기록(5번). dry-run 은 쓰지 않는다(scan_results 와 같은 규칙).
+    if regime and not dry_run:
+        try:
+            import market_regime
+            with _conn() as con:
+                market_regime.save(con, regime, scan_date, run_type, chase_tagged,
+                                   datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S"))
+        except Exception as e:
+            logger.warning(f"장세 기록 실패 ({type(e).__name__}: {e}) — 발송 영향 없음")
 
     if dry_run:
         logger.info("▶ [DRY RUN] 콘솔 출력")
@@ -4204,7 +4229,18 @@ def main():
     if args.step in (None,4):
         logger.info("▶ Step 4: 발송")
         fail_at("send")
-        run_step4(results,cfg,date=date_str,dry_run=args.dry_run,run_type=run_type)
+        # 장세(5번) — Step 0 유효 유니버스 전 종목 등락률. 실패하면 None 이고 메시지는 장세 줄 없이 나간다.
+        regime = None
+        try:
+            import market_regime
+            with _conn() as con:
+                regime = market_regime.build(precomputed, cfg, con, date_str, run_type)
+            if regime:
+                logger.info(f"장세 {regime['regime']} · turb {regime['turb']} · dirn {regime['dirn']} · "
+                            f"turb_5d {regime['turb_5d']}({regime['n_5d']}) · 봉 {regime['bar_date']} · n {regime['n']}")
+        except Exception as e:
+            logger.warning(f"장세 계산 생략 ({type(e).__name__}: {e})")
+        run_step4(results,cfg,date=date_str,dry_run=args.dry_run,run_type=run_type,regime=regime)
         fail_at("send_after")
 
     logger.info(f"완료  |  소요: {time.time()-start:.1f}초")

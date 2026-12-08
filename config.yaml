@@ -283,3 +283,13 @@ briefing_feed:
 # 대형주 강세 구간 기록(largecap_zone) — 대형·disp_upper 탈락 전수. 기록만, 텔레그램·발송 무관 (handoff 20261208 4번)
 largecap_zone:
   enabled: true
+
+# 장세 표시·추격 주의 꼬리표(handoff 20261208 5번) — 표시와 순서만, 발송 집합·점수·게이트 불변.
+# 경계는 pool_history 표본 검정(8/13~)의 3분위 경계. 유니버스 전체 값과의 대조는 docs 참조.
+regime:
+  enabled: true
+  tag_enabled: true
+  cut_low: 1.79
+  cut_high: 2.21
+  chase_change_pct: 5.0
+  chase_disparity: 105.0
