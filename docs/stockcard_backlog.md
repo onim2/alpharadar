@@ -136,3 +136,21 @@ T0 의 `investor_flow` 가 생겼으므로 계산 가능하다.
 아침 런은 전일까지 포함). 같은 종가인데 수급 값이 달라지는 것은 설계이지 버그가
 아니다. 카드에 **수급 기준일**을 명시해 이 차이가 오해로 읽히지 않게 한다.
 신용잔고는 결제일 기준이라 3영업일 더 늦으므로 줄마다 기준일이 다르다.
+
+
+## 워크플로 (daily.yml)
+
+### dry-run 이 DB 쓰기·커밋·알림 단계까지 모두 건너뛰게 하기 — 2026-12-09 등재 (등재만, 미착수)
+
+현재 `workflow_dispatch` 의 `dry_run=true` 가 막는 것은 `alpharadar.py --dry-run`
+(scan_results·sent_history·텔레그램)과 `Record largecap zone` 단계뿐이다.
+- 스캐너가 dry-run 에서도 engine_b_history·pool_history·gated_tickers·news_articles·
+  dart_filings·universe_listing 에 쓴다.
+- outcomes·stockcard flow·price shadow·daily OHLC·largecap fill·briefing feed 단계가
+  `dry_run` 을 보지 않는다.
+- `Commit DB & DART master cache`(always)·`Commit price shadow` 가 그 DB 를 main 에 푸시한다.
+- price_shadow·daily_ohlc 스크립트와 두 단계 실패 알림은 dry-run 과 무관하게 텔레그램을 보낸다.
+
+그래서 12/9 머지(63cfe56) 후 dry-run 확인을 생략하고 실전 런으로 대신했다.
+고칠 때: 쓰기 단계·커밋 단계·알림 단계에 `github.event.inputs.dry_run != 'true'` 조건,
+스캐너의 나머지 save_* 도 `_SCAN_RESULTS_READONLY` 를 따르게. 코드 변경이라 워크트리 + 승인.
