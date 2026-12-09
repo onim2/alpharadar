@@ -23,6 +23,9 @@ ret_since·flow_days_after 를 싣는다.
   flow_days_n      위 구간에서 수급 자료가 있는 날 수. 자료가 하루도 없으면 둘 다 null
   net_buy_days_5   이번 회차 전날까지 최근 5거래일 중 외인+기관 합산 순매수 일수(비연속, 스캐너 정의)
   tags             regime_tags(5번) 의 꼬리표. 테이블이 없으면 []
+
+largecap_zone(4번): 이번 회차 대형·disp_upper 전수. 정렬은 largecap_zone_sort 가 밝힌다 —
+  "value"(거래대금 큰 순, 전부 확정됐을 때) 또는 "disparity"(하나라도 비면 이격 큰 순).
 """
 from __future__ import annotations
 
@@ -179,9 +182,29 @@ def build(con, scan_date, run_type) -> dict:
             "tags": tags_by.get(tk, []),
         })
     items.sort(key=lambda x: (x["days_since"] if x["days_since"] is not None else 99, x["ticker"]))
+    lc, lc_sort = largecap_zone(con, scan_date, run_type)
     return {"as_of": f"{scan_date[:4]}-{scan_date[4:6]}-{scan_date[6:]} {run_type}",
             "generated_at": datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S%z"),
-            "window": window, "regime": regime, "items": items}
+            "window": window, "regime": regime, "items": items,
+            "largecap_zone": lc, "largecap_zone_sort": lc_sort}
+
+
+def largecap_zone(con, scan_date, run_type):
+    """이번 회차 대형주 강세 구간(4번). 거래대금 큰 순 — 하나라도 value 가 비면(확정 봉 전) 전체를
+    이격 큰 순으로 대신 정렬한다. 섞어 정렬하면 순서의 뜻이 두 가지가 되므로 한 기준으로만 세운다.
+    반환: (행 목록, "value" | "disparity" | None)."""
+    if not _has_table(con, "largecap_zone"):
+        return [], None
+    cols = ("ticker", "name", "disparity", "change_pct", "net_buy_days", "value", "bar_date")
+    rows = [dict(zip(cols, r)) for r in con.execute(
+        f"SELECT {', '.join(cols)} FROM largecap_zone WHERE scan_date=? AND run_type=?", (scan_date, run_type))]
+    if not rows:
+        return [], None
+    if all(r["value"] is not None for r in rows):
+        rows.sort(key=lambda r: (-r["value"], r["ticker"]))
+        return rows, "value"
+    rows.sort(key=lambda r: (-(r["disparity"] if r["disparity"] is not None else float("-inf")), r["ticker"]))
+    return rows, "disparity"
 
 
 def run(db, out, date=None, run_type=None, cfg=None) -> dict | None:

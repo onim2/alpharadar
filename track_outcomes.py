@@ -160,6 +160,7 @@ def _load_targets(con):
       ns         유니버스는 통과했으나 신호 없음 (POOL_A 미진입) — 표본
       f:<사유>   신호는 있었으나 하드필터 탈락 — 사유별 표본
                  (ma_trend / turnover / disp_upper / disp_lower / rsi / overheat)
+      lc         대형주 강세 구간 — cap_tier=large·disp_upper 탈락 전수(largecap_zone)
 
     사유를 origin에 접어 넣는 이유: outcomes 스키마를 바꾸지 않고도 사유별로
     성과를 가를 수 있어야 한다. "MA추세로 자른 종목이 실제로 못 갔는가" 같은
@@ -174,6 +175,12 @@ def _load_targets(con):
             targets.append((row[0], row[1], "gated"))
     except sqlite3.OperationalError:
         logger.info("gated_tickers 테이블 없음 → scan만 추적")
+    # 대형주 강세 구간(handoff 20261208 4번) — 전수 기록. 대조군 스위치와 별개로 추적한다(종목 수가 적다).
+    try:
+        for row in con.execute("SELECT DISTINCT scan_date, ticker FROM largecap_zone"):
+            targets.append((row[0], row[1], "lc"))
+    except sqlite3.OperationalError:
+        pass
     # pool_history도 마찬가지로 나중에 생긴 테이블이라 없을 수 있다
     if not _track_control():
         logger.info("control_sample.track_outcomes=false → 대조군 추적 생략")
@@ -329,7 +336,7 @@ def main():
     seen = set(targets)
     orphans = [k for k, v in existing.items()
                if k not in seen and _incomplete(v)
-               and (_track_control() or k[2] in ("scan", "gated"))]
+               and (_track_control() or k[2] in ("scan", "gated", "lc"))]
     if orphans:
         logger.info(f"고아 행 {len(orphans)}건 복원 (targets에서 탈락한 미완 키)")
         pending += orphans

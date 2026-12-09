@@ -282,3 +282,7 @@ daily_ohlc:
 # 장 전 브리핑용 3일 추적표(data/briefing_feed.json). 파일만 쓴다 — 텔레그램 무관 (handoff 20261208 6번)
 briefing_feed:
   enabled: true
+
+# 대형주 강세 구간 기록(largecap_zone) — 대형·disp_upper 탈락 전수. 기록만, 텔레그램·발송 무관 (handoff 20261208 4번)
+largecap_zone:
+  enabled: true
