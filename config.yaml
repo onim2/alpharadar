@@ -275,3 +275,7 @@ daily_ohlc:
   store_days: 14
   # 이 달력일 안에 미확정(is_final=0) 행이 남은 종목은 다시 받아 확정시킨다.
   refetch_unfinal_days: 7
+
+# 장 전 브리핑용 3일 추적표(data/briefing_feed.json). 파일만 쓴다 — 텔레그램 무관 (handoff 20261208 6번)
+briefing_feed:
+  enabled: true
