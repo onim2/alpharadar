@@ -90,12 +90,17 @@ def _run(results, capsys, monkeypatch, tmp_db):
     return capsys.readouterr().out
 
 
-def test_sort_is_d_then_score(tmp_db, capsys, monkeypatch):
-    out = _run([_res("111111", 70, 20), _res("222222", 55, 80), _res("333333", 60, 80)],
-               capsys, monkeypatch, tmp_db)
-    i1, i2, i3 = out.index("(111111)"), out.index("(222222)"), out.index("(333333)")
-    assert i3 < i2 < i1           # D 80 둘이 먼저(총점 60 > 55), D 20 은 마지막
-    assert "D점수순" in out
+def test_sort_is_net_buy_days_then_score_missing_last(tmp_db, capsys, monkeypatch):
+    """12/8 교체: 순매수 일수 → 총점. 결측(None)은 0일보다도 뒤, D점수는 순서에 관여하지 않는다."""
+    res = [_res("111111", 80, 90, net_buy_days=None, flow_missing=True),   # 총점·D 최고지만 결측
+           _res("222222", 70, 90, net_buy_days=0),
+           _res("333333", 55, 10, net_buy_days=4),
+           _res("444444", 60, 10, net_buy_days=4),                            # 동점(4일) → 총점 60 먼저
+           _res("555555", 75, 50, net_buy_days=2)]
+    out = _run(res, capsys, monkeypatch, tmp_db)
+    pos = [out.index(f"({t})") for t in ("444444", "333333", "555555", "222222", "111111")]
+    assert pos == sorted(pos)
+    assert "순매수 일수순 → 총점순" in out and "D점수순" not in out
     assert "진입 후보" not in out
 
 
