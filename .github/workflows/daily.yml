@@ -280,10 +280,16 @@ jobs:
       # 실패·지연이 스캔 결과와 발송에 영향을 줄 수 없게 순서를 뒤에 두고,
       # 실패해도 넘어간다(continue-on-error). 폴백·예외는 스크립트가 텔레그램으로 알린다.
       # 토큰은 앞 단계가 남긴 .kis_token 을 재사용한다(발급마다 알림톡이 간다).
+      #
+      # 제한시간: 실측(11/5~12/8, 45회) 4.0~13.3분, 저녁 런이 길다(대상 300~516종목, 종목당 ~1.5초).
+      # 대상이 늘고 있어 20분으로 둔다. 8분일 때 넘긴 런(11/25·11/30·12/3·12/4 저녁)은 단계 제한에
+      # 걸려도 python 이 죽지 않고 계속 돌아, 다음 OHLC 단계와 같은 DB 에 쓰다 locked 로 실패했다.
+      # 그래서 셸 timeout 으로 단계 제한(20분)보다 먼저 프로세스를 확실히 끝낸다.
       - name: Price shadow (KIS J)
+        id: shadow
         if: success()
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 20
         env:
           KIS_APP_KEY:    ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
@@ -293,17 +299,34 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
           PRICE_SHADOW_ALLOW_LIVE_DB: '1'
-        run: python price_shadow.py
+        run: timeout --signal=TERM --kill-after=20 18m python price_shadow.py
+
+      # Daily OHLC 와 같은 이유로 둔다. 스크립트 예외는 스크립트가 알리고 0 으로 끝나므로, 여기 걸리는 건
+      # 셸 timeout(종료 코드 124, KILL 이면 137)·단계 제한·인터프리터 수준 실패뿐이다.
+      - name: Alert price shadow step failure
+        if: always() && steps.shadow.outcome == 'failure'
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          echo "::warning::price shadow 단계 실패(제한시간 또는 강제 종료) — 스캔·발송 영향 없음"
+          curl -s -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ price shadow(J) 단계 실패(제한시간·강제 종료) — 스캔·발송 영향 없음, 이번 런 shadow 행은 없다" || true
 
       # 정규장 일봉(daily_ohlc_j). price_shadow 대상은 위 단계가 같은 응답으로 이미 넣었고,
       # 여기서는 watchlist·브리핑 관심·최근 발송·미확정 종목과 지수만 받는다.
       # 아침 런이 전일 봉을 확정(is_final=1)시킨다. 따로 둔 이유: price shadow 가 저녁 런에
-      # 이미 6.5~7.6분을 써서 8분 제한 안에 여유가 없다.
+      # 이미 4~13분(11/5~12/8 실측)을 쓴다.
+      # 제한시간: 종목당 ~0.5초, 12/2·12/3 이 273·281초로 5분 직전, 12/4 저녁(636종목)은 290초에서
+      # 로그가 끊겼다. 10분으로 두고 위와 같이 셸 timeout 으로 프로세스를 먼저 끝낸다.
       - name: Daily OHLC (KIS J)
         id: ohlc
         if: success()
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 10
         env:
           KIS_APP_KEY:    ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
@@ -311,7 +334,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
           DAILY_OHLC_ALLOW_LIVE_DB: '1'
-        run: python daily_ohlc.py
+        run: timeout --signal=TERM --kill-after=20 9m python daily_ohlc.py
 
       # 스크립트는 자기 예외를 텔레그램으로 알리고 0 으로 끝나므로, 여기 걸리는 건 제한시간 강제 종료·
       # 인터프리터 수준 실패뿐이다. continue-on-error 라 런은 초록으로 끝나니 이 줄이 유일한 알림이다.
@@ -335,6 +358,16 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: |
+          # 앞 두 단계의 프로세스가 아직 살아 있으면 쓰기 도중인 DB 를 커밋하게 된다. 셸 timeout 이
+          # 있어 정상이면 비어 있다 — 잡히면 끝내고 경고를 남긴 뒤 아래 무결성 검사로 넘어간다.
+          PAT='python[0-9.]* .*(price_shadow|daily_ohlc)\.py'
+          if pgrep -af "$PAT"; then
+            echo "::warning::price_shadow/daily_ohlc 프로세스가 남아 있다 — 종료시키고 진행"
+            pkill -TERM -f "$PAT" || true
+            sleep 10
+            pkill -KILL -f "$PAT" || true
+            sleep 2
+          fi
           # 앞 두 단계가 제한시간에 쓰기 도중 죽었으면 DB 에 hot journal 이 남는다. 열기만 해도 sqlite 가
           # 롤백하고, 그래도 무결성 검사가 ok 가 아니면 DB 는 메인 커밋 시점으로 되돌리고 로그만 올린다.
           if python -c "import sqlite3,sys; c=sqlite3.connect('data/scores_history.db'); sys.exit(c.execute('PRAGMA integrity_check').fetchone()[0] != 'ok')"; then
@@ -342,6 +375,8 @@ jobs:
           else
             echo "::error::DB 무결성 검사 실패 — shadow·OHLC 행은 이번 런에서 버리고 DB 는 메인 커밋 상태로 되돌린다"
             git checkout -- data/scores_history.db
+            # 롤백 자체가 실패해 hot journal 이 남았다면, 되돌린 DB 를 다음에 열 때 엉뚱한 파일에 적용된다.
+            rm -f data/scores_history.db-journal
           fi
           git add data/logs/price_shadow_*.log    2>/dev/null || true
           git add data/logs/daily_ohlc_*.log      2>/dev/null || true

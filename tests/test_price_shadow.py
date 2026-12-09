@@ -165,3 +165,19 @@ def test_intraday_guard_drops_today_even_for_pm(env):
     morning = datetime(2026, 9, 18, 10, 0, tzinfo=ar.KST)
     df, _ = ps.load_series(ar, "000001", SD, "pm", now=morning)
     assert df.index[-1] == pd.Timestamp("2026-09-17")
+
+
+def test_write_failure_closes_connection_so_ohlc_store_still_runs(env, monkeypatch):
+    """shadow 쓰기 예외가 접속을 연 채 두면 run() finally 의 OHLC 저장이 locked 로 같이 죽는다(12/4)."""
+    db, sent = env
+    real = pd.DataFrame.to_sql
+    def boom(self, name, *a, **k):
+        if name == "price_shadow_j":
+            raise sqlite3.OperationalError("disk I/O error")
+        return real(self, name, *a, **k)
+    monkeypatch.setattr(pd.DataFrame, "to_sql", boom)
+    with pytest.raises(sqlite3.OperationalError):
+        ps.run(ar, db, now=NIGHT)
+    with sqlite3.connect(db) as c:
+        n = c.execute("SELECT COUNT(DISTINCT ticker) FROM daily_ohlc_j").fetchone()[0]
+    assert n >= 3, "OHLC 저장은 shadow 쓰기 실패와 무관하게 끝나야 한다"
