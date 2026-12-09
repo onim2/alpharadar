@@ -17,3 +17,11 @@ Traceback (most recent call last):
   File "/home/runner/work/alpharadar/alpharadar/price_shadow.py", line 289, in _run
     con.execute("DELETE FROM price_shadow_j WHERE scan_date=? AND run_type=?", (sd, rt))
 sqlite3.OperationalError: database is locked
+2026-12-09 06:04:41,911 [INFO] price_shadow — 시작 20261209 am · 대상 337행/297종목
+2026-12-09 06:05:37,368 [INFO] price_shadow — 진행 50/297종목 · 55초 · KIS 호출 99 · fdr폴백 0 · 실패 0
+2026-12-09 06:06:40,725 [INFO] price_shadow — 진행 100/297종목 · 118초 · KIS 호출 199 · fdr폴백 0 · 실패 0
+2026-12-09 06:07:43,041 [INFO] price_shadow — 진행 150/297종목 · 181초 · KIS 호출 299 · fdr폴백 0 · 실패 0
+2026-12-09 06:08:43,806 [INFO] price_shadow — 진행 200/297종목 · 241초 · KIS 호출 399 · fdr폴백 0 · 실패 0
+2026-12-09 06:09:40,693 [INFO] price_shadow — 진행 250/297종목 · 298초 · KIS 호출 498 · fdr폴백 0 · 실패 0
+2026-12-09 06:10:41,785 [INFO] price_shadow — 20261209 am · 337행/297종목 · kis_j 297 · fdr폴백 0 · 조회실패 0 · 계산예외 0
+2026-12-09 06:10:41,866 [INFO] price_shadow — OHLC 저장 297종목 · 확정 전환 252행 · first_close 불일치 204 (81.0%) · 차 중앙 +0.17% · 최대 092200 20261208 -3.53% · 신규 171 · 확정값 변경 0
