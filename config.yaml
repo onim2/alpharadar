@@ -286,3 +286,16 @@ briefing_feed:
 # 대형주 강세 구간 기록(largecap_zone) — 대형·disp_upper 탈락 전수. 기록만, 텔레그램·발송 무관 (handoff 20261208 4번)
 largecap_zone:
   enabled: true
+
+# 장세 표시·추격 주의 꼬리표(handoff 20261208 5번) — 발송 집합·점수·게이트 불변.
+regime:
+  enabled: true
+  # 꼬리표는 regime_tags 에 기록만 한다(요동 런마다). 근거 표가 pool_history 봉 혼재로 미확정이라
+  # 메시지 표시·순서 변경은 끈다 — 재검정 후 켤지 정한다(2026-12-08 결정).
+  tag_enabled: false
+  # 잠정값(2026-12-08): 유니버스 전체 turb 3분위(10/27~12/7, 29일). 유니버스 자료 60일 쌓이면 재검정.
+  # 이전 1.79/2.21 은 pool_history 표본(아침·저녁 봉 혼재) 기준이라 계열이 달랐다(같은 구간 19/29).
+  cut_low: 2.13
+  cut_high: 2.73
+  chase_change_pct: 5.0
+  chase_disparity: 105.0
