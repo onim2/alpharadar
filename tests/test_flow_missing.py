@@ -158,3 +158,21 @@ def test_flow_success_clears_reason(monkeypatch):
     monkeypatch.setattr(ar, "_kis_get", lambda *a, **k: {"rt_cd": "0", "output": rows})
     ar._get_investor_data("005930", "a", "b")
     assert "005930" not in ar._FLOW_FAIL_REASON
+
+
+def test_send_order_line_logs_sorted_names_and_days(tmp_db, capsys, monkeypatch, caplog):
+    """발송 순서 한 줄: 정렬 후 순서 그대로, 종목명(순매수 일수), 결측은 '결측'(0과 구분)."""
+    import logging
+    res = [_res("111111", 80, 90, net_buy_days=None, flow_missing=True),
+           _res("222222", 70, 90, net_buy_days=0),
+           _res("444444", 60, 10, net_buy_days=4)]
+    with caplog.at_level(logging.INFO, logger=ar.logger.name):
+        out = _run(res, capsys, monkeypatch, tmp_db)
+    lines = [m for m in caplog.messages if m.startswith("발송 순서")]
+    assert lines == ["발송 순서(3): 1.N444444(4) 2.N222222(0) 3.N111111(결측)"]
+    # 메시지 본문은 그대로다 — 로그 줄이 텔레그램 출력에 섞이지 않는다
+    assert "발송 순서" not in out
+
+
+def test_send_order_line_empty():
+    assert ar.send_order_line([]) == "발송 순서(0): 없음"
