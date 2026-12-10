@@ -24,7 +24,9 @@ import stockcard_common as sc
 STEPS = ("flow", "chart", "card", "all")
 
 
-def _targets(args, scfg, scan_date, run_type):
+def _targets(args, scfg, scan_date, run_type, kind="card"):
+    """kind=card: 차트·카드 대상(스캔 ∪ watchlist). kind=flow: 수급 적재 대상
+    (card ∪ 최근 N거래일 발송) — stockcard_flow.main() 과 같은 sc.flow_targets 를 쓴다."""
     if args.ticker:
         tickers = [str(t).zfill(6) for t in args.ticker]
         sc.logger().info(f"대상: 지정 {len(tickers)}종목 — {', '.join(tickers)}")
@@ -32,6 +34,10 @@ def _targets(args, scfg, scan_date, run_type):
 
     # run_type 으로 좁히지 않는다 — 자정을 넘긴 저녁 런은 'am'으로 찍혀
     # 대상이 0종목이 될 수 있다(resolve_targets docstring 참고).
+    if kind == "flow":
+        tickers, origin = sc.flow_targets(scan_date, scfg)
+        sc.logger().info(f"수급 {sc.describe_flow_origin(origin)} | {scan_date} 라벨={run_type}")
+        return tickers
     tickers, origin = sc.resolve_targets(
         scan_date, None, scfg.get("watchlist_path"))
     sc.logger().info(
@@ -68,25 +74,29 @@ def main(argv=None) -> int:
     run_type = args.run_type or ar.run_type_kst()
     sc.ensure_schema()
 
-    tickers = _targets(args, scfg, scan_date, run_type)
-    if not tickers:
+    want = {args.step} if args.step != "all" else {"flow", "chart", "card"}
+    flow_on = "flow" in want and (scfg.get("flow", {}) or {}).get("enabled", True)
+    # 수급 적재 대상은 카드 대상보다 넓다(최근 발송 종목). 스캔 0종목인 날에도 수급은 받는다.
+    flow_tickers = _targets(args, scfg, scan_date, run_type, kind="flow") if flow_on else []
+    tickers = (_targets(args, scfg, scan_date, run_type)
+               if want - {"flow"} else [])
+    if not tickers and not flow_tickers:
         sc.logger().warning("대상 종목이 없다 — 종료")
         return 0
 
-    want = {args.step} if args.step != "all" else {"flow", "chart", "card"}
     failed = []
 
     # 단계 하나가 넘어져도 나머지는 간다. 이 레이어는 발송에 영향을 주면 안 된다.
-    if "flow" in want and (scfg.get("flow", {}) or {}).get("enabled", True):
+    if flow_on and flow_tickers:
         import stockcard_flow as flow
         try:
-            flow.collect(tickers, run_type=run_type,
+            flow.collect(flow_tickers, run_type=run_type,
                          max_rows=(scfg.get("flow", {}) or {}).get("max_rows", 30))
         except Exception as e:
             sc.logger().error(f"수급 적재 실패: {type(e).__name__}: {e}")
             failed.append("flow")
 
-    if "chart" in want and (scfg.get("chart", {}) or {}).get("enabled", True):
+    if "chart" in want and tickers and (scfg.get("chart", {}) or {}).get("enabled", True):
         import stockcard_chart as chart
         ccfg = scfg.get("chart", {}) or {}
         try:

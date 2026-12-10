@@ -286,3 +286,82 @@ def test_저장소_watchlist에_우리넷이_있다():
 ])
 def test_to_int_or_none(raw, want):
     assert sc.to_int_or_none(raw) is want or sc.to_int_or_none(raw) == want
+
+
+# ── 진입점 단위: 워크플로가 실제로 부르는 stockcard.py 와 단독 CLI 가 같은 대상을 받는다 ──
+# 12/9 pm 첫 실전 런: 확장이 stockcard_flow.main() 에만 있어 워크플로(stockcard.py --step flow)
+# 경로에는 적용되지 않았다. 함수 단위 테스트만으로는 못 잡았던 실패를 진입점에서 막는다.
+
+def _scene(db, tmp_path, monkeypatch, cfg_flow=None):
+    with ar._conn() as con:
+        con.execute("CREATE TABLE scan_results (scan_date TEXT, ticker TEXT, run_type TEXT)")
+        con.execute("INSERT INTO scan_results VALUES ('20261209','000010','pm')")
+    _sent([("000010", "20261209", "pm"), ("000020", "20261204", "pm"),   # 000020 은 스캔에서 빠짐
+           ("000030", "20261127", "am")])                                # 창 밖(6번째 발송일 이전)
+    with ar._conn() as con:
+        con.executemany("INSERT INTO sent_history VALUES (?,?,'참고',50,?)",
+                        [("000099", d, "am") for d in ("20261205", "20261207", "20261208")])
+    w = tmp_path / "w.txt"
+    w.write_text("115440\n", encoding="utf-8")
+    scfg = {"watchlist_path": str(w)}
+    if cfg_flow is not None:
+        scfg["flow"] = cfg_flow
+    monkeypatch.setattr(sc, "load_config", lambda: {"stockcard": scfg})
+    seen = {}
+    monkeypatch.setattr(flow, "collect", lambda tickers, **k: seen.setdefault("flow", list(tickers)))
+    return seen
+
+
+_ARGS = ["--date", "20261209", "--run-type", "pm"]
+_WANT = ["000010", "000020", "000099", "115440"]
+
+
+def test_진입점_stockcard_step_flow는_최근_발송을_적재한다(db, tmp_path, monkeypatch):
+    import stockcard
+    seen = _scene(db, tmp_path, monkeypatch)
+    assert stockcard.main(["--step", "flow", *_ARGS, "--db", str(db)]) == 0
+    assert seen["flow"] == _WANT
+
+
+def test_두_진입점의_수급_대상이_같다(db, tmp_path, monkeypatch):
+    import stockcard
+    seen = _scene(db, tmp_path, monkeypatch)
+    stockcard.main(["--step", "flow", *_ARGS, "--db", str(db)])
+    a = seen.pop("flow")
+    flow.main([*_ARGS, "--db", str(db)])
+    assert a == seen["flow"] == _WANT
+
+
+def test_진입점_step_all은_수급만_넓히고_차트_대상은_그대로(db, tmp_path, monkeypatch):
+    import stockcard
+    import stockcard_chart as chart
+    seen = _scene(db, tmp_path, monkeypatch)
+    monkeypatch.setattr(chart, "ticker_names", lambda t, d: {})
+    monkeypatch.setattr(chart, "render_all", lambda t, *a, **k: seen.setdefault("chart", list(t)))
+    stockcard.main(["--step", "all", *_ARGS, "--db", str(db)])
+    assert seen["flow"] == _WANT
+    assert seen["chart"] == ["000010", "115440"]
+
+
+def test_진입점_recent_sent_days_0이면_확장을_끈다(db, tmp_path, monkeypatch):
+    import stockcard
+    seen = _scene(db, tmp_path, monkeypatch, cfg_flow={"recent_sent_days": 0})
+    stockcard.main(["--step", "flow", *_ARGS, "--db", str(db)])
+    assert seen["flow"] == ["000010", "115440"]
+
+
+def test_진입점_ticker_지정은_확장하지_않는다(db, tmp_path, monkeypatch):
+    import stockcard
+    seen = _scene(db, tmp_path, monkeypatch)
+    stockcard.main(["--step", "flow", "--ticker", "5930", *_ARGS, "--db", str(db)])
+    assert seen["flow"] == ["005930"]
+
+
+def test_스캔_0종목인_날에도_최근_발송_수급은_받는다(db, tmp_path, monkeypatch):
+    import stockcard
+    seen = _scene(db, tmp_path, monkeypatch)
+    with ar._conn() as con:
+        con.execute("DELETE FROM scan_results")
+    (tmp_path / "w.txt").write_text("", encoding="utf-8")
+    stockcard.main(["--step", "flow", *_ARGS, "--db", str(db)])
+    assert seen["flow"] == ["000010", "000020", "000099"]
