@@ -2876,6 +2876,7 @@ def run_step0(date,cfg,market="ALL",limit=None):
     dart_sector_map = _load_dart_sector_map()
     import FinanceDataReader as fdr
     ucfg=cfg["universe"]
+    # config 최상위 cap_tier를 universe 설정으로 넘기는 줄. config 위치를 옮기면 이 줄이 빈 값으로 덮어쓴다.
     ucfg["cap_tier"]=cfg.get("cap_tier",{})
     end_date=_get_last_weekday(date)
     start_date=_workdays_before(end_date,ucfg["lookback_days"])
