@@ -3605,6 +3605,14 @@ def send_sort_key(r):
     return (-1 if nbd is None else nbd, r["score"], r["watch_n"])
 
 
+def send_order_line(to_send) -> str:
+    """발송 순서 한 줄(로그용). 종목명(순매수 일수), 결측은 '결측'. 메시지·집합에 관여하지 않는다."""
+    parts = [f"{i}.{r.get('name') or r.get('ticker')}"
+             f"({'결측' if r.get('net_buy_days') is None else r.get('net_buy_days')})"
+             for i, r in enumerate(to_send, 1)]
+    return f"발송 순서({len(to_send)}): " + (" ".join(parts) if parts else "없음")
+
+
 def run_step4(results,cfg,date=None,dry_run=False,run_type=None):
     # 발송 날짜는 스캔이 쓴 날짜와 같아야 한다. 예전에는 여기서 today_kst()를 따로
     # 계산해, 런이 KST 자정을 넘기면 save_scan_results가 쓴 scan_date와 하루 어긋났다.
@@ -3644,6 +3652,8 @@ def run_step4(results,cfg,date=None,dry_run=False,run_type=None):
     # (재계산 −8.3%p, 승 2/17)로 역방향이라 정렬에서 뺐다(함수도 삭제, git 이력 참조).
     # 예전 (watch_n, watch_gap) 정렬은 일자내 IC 가 단타 0 · 장기 음(−)이었다.
     to_send.sort(key=send_sort_key, reverse=True)
+    # 텔레그램 헤더·순서를 로그만으로 대조할 수 있게 남긴다(12/10 런확인 — 로그로 정렬 확인 불가였다).
+    logger.info(send_order_line(to_send))
 
     def fmt(i,r):
         tier_icon={"large":"[대형]","mid":"[중형]","small":"[소형]"}.get(r.get("cap_tier","large"),"[?]")
