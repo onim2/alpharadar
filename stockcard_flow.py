@@ -210,19 +210,9 @@ def main(argv=None):
         tickers = [str(t).zfill(6) for t in args.ticker]
         sc.logger().info(f"대상: 지정 {len(tickers)}종목")
     else:
-        # run_type 으로 좁히지 않는 이유는 resolve_targets docstring 참고.
-        tickers, origin = sc.resolve_targets(
-            scan_date, None, scfg.get("watchlist_path"))
-        # 최근 발송 종목도 받는다 — 스캔에서 빠진 뒤에도 발송 후 수급을 잇기 위해(briefing_feed).
-        # 수급 적재만 넓힌다. 카드·차트 대상(resolve_targets)은 그대로다.
-        n_days = int((scfg.get("flow", {}) or {}).get("recent_sent_days", 5))
-        extra = [t for t in sc.recent_sent_targets(scan_date, n_days) if t not in set(tickers)]
-        tickers = sorted([*tickers, *extra])
-        sc.logger().info(
-            f"대상 {len(tickers)}종목 "
-            f"(스캔 {origin['scan']} + watchlist 전용 {origin['watchlist_only']} "
-            f"+ 최근 {n_days}거래일 발송 전용 {len(extra)}) "
-            f"| {scan_date} 라벨={run_type}")
+        # 대상 결정은 stockcard.py --step flow 와 같은 함수를 쓴다(flow_targets docstring).
+        tickers, origin = sc.flow_targets(scan_date, scfg)
+        sc.logger().info(f"{sc.describe_flow_origin(origin)} | {scan_date} 라벨={run_type}")
 
     if not tickers:
         sc.logger().warning("대상 종목이 없다 — 적재 생략")

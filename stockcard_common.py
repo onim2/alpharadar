@@ -210,6 +210,30 @@ def resolve_targets(scan_date: str, run_type: str | None = None,
     return sorted(merged), origin
 
 
+
+def flow_targets(scan_date: str, scfg: dict, run_type: str | None = None) -> tuple[list[str], dict]:
+    """수급 적재 대상 = 카드 대상(resolve_targets) ∪ 최근 N거래일 발송 종목.
+
+    두 진입점(stockcard.py --step flow · stockcard_flow.py main)이 이 함수 하나만 쓴다.
+    12/9 pm 첫 실전 런에서 확장이 stockcard_flow.main() 에만 붙어 있어 워크플로 경로
+    (stockcard.py)에 적용되지 않았다 — 대상 결정을 진입점마다 따로 두지 않는다.
+    N 은 stockcard.flow.recent_sent_days(기본 5, 0 이면 끈다). 차트·카드 대상은 넓히지 않는다.
+    """
+    tickers, origin = resolve_targets(scan_date, run_type, scfg.get("watchlist_path"))
+    n_days = int((scfg.get("flow", {}) or {}).get("recent_sent_days", 5))
+    have = set(tickers)
+    extra = [t for t in dict.fromkeys(recent_sent_targets(scan_date, n_days)) if t not in have]
+    origin = {**origin, "recent_days": n_days, "recent_only": len(extra),
+              "total": len(tickers) + len(extra)}
+    return sorted([*tickers, *extra]), origin
+
+
+def describe_flow_origin(origin: dict) -> str:
+    return (f"대상 {origin['total']}종목 "
+            f"(스캔 {origin['scan']} + watchlist 전용 {origin['watchlist_only']} "
+            f"+ 최근 {origin['recent_days']}거래일 발송 전용 {origin['recent_only']})")
+
+
 # ── 스키마 ───────────────────────────────────────────────────────────────────
 
 _SCHEMA = """
