@@ -115,3 +115,32 @@ def test_marcap_valid_ratio():
     assert ar._marcap_valid_ratio(_listing([1e12, np.nan, 0, "-"])) == 0.25
     assert ar._marcap_valid_ratio(pd.DataFrame({"Code": ["1"]})) == 0.0
     assert ar._marcap_valid_ratio(None) == 0.0
+
+
+def test_top_level_cap_tier_config_reaches_tier_decision(fake_prices, monkeypatch):
+    """config.yaml 최상위 cap_tier 가 run_step0 → ucfg → 티어 판정까지 간다(12/10).
+
+    run_step0 가 ucfg["cap_tier"]=cfg.get("cap_tier") 로 넘긴다. config 위치를 universe 아래로
+    옮기면 그 줄이 빈 값으로 덮어써 기본값(5조/5000억)으로 조용히 돌아간다 — 이 테스트가 막는다.
+    """
+    cfg = ar.load_config()
+    # 실제 config.yaml: 최상위에 있고, universe 아래에는 없다
+    assert "large_threshold" in cfg["cap_tier"] and "cap_tier" not in cfg["universe"]
+    # 기본값과 다른 경계를 넣어, 판정이 기본값이 아니라 config 값을 따랐는지 구분한다
+    cfg["cap_tier"] = {"large_threshold": 1_000_000_000_000, "mid_threshold": 500_000_000_000}
+
+    class _Stop(Exception):
+        pass
+
+    monkeypatch.setattr(ar, "_load_dart_sector_map", lambda: {})
+    def _stop(date):   # 복사 줄 바로 다음 호출 — 여기서 멈추고 ucfg 만 본다
+        raise _Stop
+    monkeypatch.setattr(ar, "_get_last_weekday", _stop)
+    with pytest.raises(_Stop):
+        ar.run_step0("20261209", cfg)
+    ucfg = cfg["universe"]
+    assert ucfg["cap_tier"]["large_threshold"] == 1_000_000_000_000
+
+    r = ar._precompute_ticker("000003", "20260401", "20261006",
+                              _info(market_cap=2_000_000_000_000), ucfg)
+    assert r["cap_tier"] == "large"            # 기본값(5조)이었다면 mid
