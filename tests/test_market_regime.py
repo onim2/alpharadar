@@ -42,6 +42,21 @@ def test_turb_5d_counts_bar_dates_not_runs(tmp_path):
     assert n1 == 2 and avg1 == pytest.approx((7 + 9) / 2), "더 이른 봉만, 모자라면 있는 만큼"
 
 
+def test_turb_5d_prefers_live_row_over_backfill_on_same_bar(tmp_path):
+    """같은 봉에 실전 행과 backfill 행이 둘 다 있으면 실전 값 하나만 센다(backfill 이 더 늦게 써졌어도)."""
+    con = sqlite3.connect(tmp_path / "t.db")
+    con.executescript(mr.SCHEMA)
+    rows = [("20261210", "pm", 1.2, "20261210", "2026-12-11 09:34:59"),
+            ("20261210", "backfill", 1.197, "20261210", "2026-12-14 12:00:00"),   # 같은 봉, 나중에 씀
+            ("20261209", "backfill", 1.406, "20261209", "2026-12-14 12:00:00")]   # backfill 만 있는 봉
+    for sd, rt, t, bd, ca in rows:
+        con.execute("INSERT INTO market_regime (scan_date, run_type, turb, bar_date, created_at) VALUES (?,?,?,?,?)",
+                    (sd, rt, t, bd, ca))
+    avg, n = mr.turb_5d(con, "20261211", 2.288, "20261211", "pm")
+    assert n == 3, "20261210 은 한 번만 센다"
+    assert avg == pytest.approx(round((2.288 + 1.2 + 1.406) / 3, 3))
+
+
 def reg(regime, **kw):
     base = {"turb": 3.3, "dirn": -0.4, "bar_date": "20261207", "n": 900, "turb_5d": 2.9, "n_5d": 5,
             "regime": regime, "tag_enabled": True, "chase_change_pct": 5.0, "chase_disparity": 105.0}

@@ -84,11 +84,15 @@ def compute(precomputed: dict) -> dict | None:
 
 
 def turb_5d(con, bar_date, turb, scan_date, run_type):
-    """봉 날짜 기준 최근 5개 turb 평균(이번 포함). (평균, 개수)."""
+    """봉 날짜 기준 최근 5개 turb 평균(이번 포함). (평균, 개수).
+
+    run_type='backfill' 행(tools/backfill_market_regime.py, fdr_close_snapshot 소급)도 봉 하나로 센다.
+    같은 봉 날짜에 실전 행과 backfill 행이 둘 다 있으면 실전 행만 쓴다 — 한 봉을 두 번 세지 않는다."""
     prev = []
     try:
         rows = con.execute("SELECT bar_date, turb FROM market_regime WHERE bar_date < ? AND turb IS NOT NULL "
-                           "AND NOT (scan_date=? AND run_type=?) ORDER BY bar_date DESC, created_at DESC",
+                           "AND NOT (scan_date=? AND run_type=?) "
+                           "ORDER BY bar_date DESC, (run_type = 'backfill') ASC, created_at DESC",
                            (bar_date or "", scan_date, run_type)).fetchall()
     except sqlite3.OperationalError:
         rows = []
