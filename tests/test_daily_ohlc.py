@@ -12,9 +12,11 @@ import daily_ohlc as do
 import price_shadow as ps
 
 KST = do.KST
-NIGHT = datetime(2026, 11, 13, 23, 30, tzinfo=KST)       # 봉 당일 밤 — 미확정
-EARLY = datetime(2026, 11, 14, 8, 59, tzinfo=KST)        # 다음 날 09:00 직전 — 미확정
-MORNING = datetime(2026, 11, 14, 9, 0, tzinfo=KST)       # 다음 날 09:00 — 확정
+NIGHT = datetime(2026, 11, 13, 23, 30, tzinfo=KST)       # 봉(금) 당일 밤 — 미확정
+SATURDAY = datetime(2026, 11, 14, 9, 47, tzinfo=KST)     # 다음 달력일 09:00 지났지만 거래일 아님 — 미확정(12/12 사고)
+EARLY = datetime(2026, 11, 16, 8, 59, tzinfo=KST)        # 다음 영업일(월) 09:00 직전 — 미확정
+MORNING = datetime(2026, 11, 16, 9, 0, tzinfo=KST)       # 다음 영업일(월) 09:00 — 확정
+MON = "20261116"
 
 
 def bar(c, o=None, h=None, low=None, v=1000.0, val=None):
@@ -38,7 +40,10 @@ def db(tmp_path, monkeypatch):
     return p
 
 
-def put(db, tk, bars, src, now):
+def put(db, tk, bars, src, now, evidence=True):
+    """evidence: 실제 KIS 응답처럼 받은 날의 봉(장중이면 drop_intraday 가 버린다)을 같이 넣는다."""
+    if evidence and now.weekday() < 5 and now.strftime("%Y%m%d") not in bars:
+        bars = {**bars, now.strftime("%Y%m%d"): bar(1.0)}
     st = do.new_stats()
     with sqlite3.connect(db) as c:
         do.store(c, tk, bars, src, now, st)
@@ -46,9 +51,57 @@ def put(db, tk, bars, src, now):
 
 
 def test_final_boundary():
-    assert do.is_final("20261113", NIGHT) == 0
-    assert do.is_final("20261113", EARLY) == 0
-    assert do.is_final("20261113", MORNING) == 1
+    assert do.is_final("20261113", NIGHT, "20261113") == 0
+    assert do.is_final("20261113", SATURDAY, "20261113") == 0, "토요일엔 뒤 봉이 없다"
+    assert do.is_final("20261113", EARLY, MON) == 0
+    assert do.is_final("20261113", MORNING, MON) == 1
+    assert do.is_final("20261113", MORNING, None) == 0, "증거를 모르면 확정하지 않는다"
+
+
+@pytest.mark.parametrize("bar_date,now,latest,want", [
+    # 12/25(금) 성탄절 휴장 — 12/24(목) 봉은 12/28(월) 09:00 이후에야 확정
+    ("20261224", datetime(2026, 12, 25, 10, 0, tzinfo=KST), "20261224", 0),
+    ("20261224", datetime(2026, 12, 26, 10, 0, tzinfo=KST), "20261224", 0),
+    ("20261224", datetime(2026, 12, 28, 8, 59, tzinfo=KST), "20261228", 0),
+    ("20261224", datetime(2026, 12, 28, 9, 0, tzinfo=KST), "20261228", 1),
+    # 12/31(목) 연말 휴장 · 1/1(금) 신정 — 12/30(수) 봉은 1/4(월) 09:00 이후
+    ("20261230", datetime(2026, 12, 31, 10, 0, tzinfo=KST), "20261230", 0),
+    ("20261230", datetime(2027, 1, 1, 10, 0, tzinfo=KST), "20261230", 0),
+    ("20261230", datetime(2027, 1, 2, 10, 0, tzinfo=KST), "20261230", 0),
+    ("20261230", datetime(2027, 1, 4, 9, 0, tzinfo=KST), "20270104", 1),
+    # 평일 다음 날은 그대로 09:00 (11/17 실측 근거)
+    ("20261229", datetime(2026, 12, 30, 9, 0, tzinfo=KST), "20261230", 1),
+])
+def test_final_after_holidays(bar_date, now, latest, want):
+    assert do.is_final(bar_date, now, latest) == want
+
+
+def test_holiday_fetch_stays_unfinal_then_next_trading_day_finalizes(db):
+    """휴장일(12/31·1/1)에 받은 12/30 봉은 미확정, 1/4 재수신에서 값이 바뀌어도 경고 없이 확정 전환."""
+    put(db, "005930", {"20261230": bar(100.0)}, "kis_j", datetime(2026, 12, 31, 10, 0, tzinfo=KST), evidence=False)
+    put(db, "005930", {"20261230": bar(100.0)}, "kis_j", datetime(2027, 1, 1, 10, 0, tzinfo=KST), evidence=False)
+    assert rows(db)[("005930", "20261230")]["is_final"] == 0
+    st = put(db, "005930", {"20261230": bar(98.0)}, "kis_j", datetime(2027, 1, 4, 9, 30, tzinfo=KST))
+    r = rows(db)[("005930", "20261230")]
+    assert r["is_final"] == 1 and r["close"] == 98.0 and not st["changed_final"]
+    assert ("005930", "20270104") not in rows(db), "장중 당일 봉은 저장하지 않는다"
+
+
+def test_saturday_fetch_stays_unfinal_then_monday_finalizes(db):
+    """12/12 사고 재현: 금요일 봉을 토요일에 받으면 미확정, 월요일 재수신으로 확정."""
+    put(db, "007810", {"20261113": bar(77900.0)}, "kis_j", SATURDAY)
+    assert rows(db)[("007810", "20261113")]["is_final"] == 0
+    st = put(db, "007810", {"20261113": bar(75500.0)}, "kis_j", MORNING)
+    r = rows(db)[("007810", "20261113")]
+    assert r["is_final"] == 1 and r["close"] == 75500.0 and not st["changed_final"]
+    assert st["finalized"] == [("007810", "20261113", 77900.0, 75500.0)]
+
+
+def test_future_dated_bar_is_not_evidence(db):
+    st = do.new_stats()
+    with sqlite3.connect(db) as c:
+        do.store(c, "000001", {"20261113": bar(1.0), "20261120": bar(2.0)}, "kis_j", SATURDAY, st)
+    assert rows(db)[("000001", "20261113")]["is_final"] == 0
 
 
 def test_idempotent(db):
@@ -152,12 +205,12 @@ def world(db, tmp_path, monkeypatch):
     def kis(path, params, tr):
         tk = params["FID_INPUT_ISCD"]
         if tr == do.INDEX_TR:
-            return {"rt_cd": "0", "output2": [idx_row("20261113", 5290.53)]} if tk == "0001" else {}
-        return {"rt_cd": "0", "output2": [kis_row("20261113", 1000)]} if tk in kis_ok else {}
+            return {"rt_cd": "0", "output2": [idx_row(MON, 5300.0), idx_row("20261113", 5290.53)]} if tk == "0001" else {}
+        return {"rt_cd": "0", "output2": [kis_row(MON, 1001), kis_row("20261113", 1000)]} if tk in kis_ok else {}
     monkeypatch.setattr(ar, "_kis_get", kis)
     def fdr(sym, d1, d2):
         if sym in ("000003", "KQ11"):
-            return {"20261113": bar(700.0)}
+            return {"20261113": bar(700.0), MON: bar(701.0)}
         return None
     monkeypatch.setattr(do, "_fdr_bars", fdr)
     sent = []
@@ -210,7 +263,7 @@ def test_run_skips_tickers_price_shadow_just_stored(db, world, monkeypatch):
     calls = []
     orig = ar._kis_get
     monkeypatch.setattr(ar, "_kis_get", lambda p, prm, tr: calls.append(prm["FID_INPUT_ISCD"]) or orig(p, prm, tr))
-    do.store_sink(db, {"000001": {"20261113": bar(1000.0)}}, MORNING)
+    do.store_sink(db, {"000001": {"20261113": bar(1000.0), MON: bar(1001.0)}}, MORNING)
     do.run(ar, db, now=MORNING)
     assert "000001" not in calls and "000002" in calls
 
