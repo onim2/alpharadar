@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-14 am",
- "generated_at": "2026-12-14 07:07:21+0000",
+ "as_of": "2026-12-14 pm",
+ "generated_at": "2026-12-14 13:38:09+0000",
  "window": [
   "20261208",
   "20261209",
@@ -8,8 +8,27 @@
   "20261211",
   "20261214"
  ],
- "regime": "보통",
+ "regime": "잔잔",
  "items": [
+  {
+   "ticker": "100790",
+   "name": "미래에셋벤처투자",
+   "cap_tier": "mid",
+   "first_sent": "20261214",
+   "days_since": 0,
+   "listed_today": true,
+   "sent_runs": [
+    "1214pm"
+   ],
+   "ret_since": null,
+   "ret_to": null,
+   "ret_src": null,
+   "ret_final": null,
+   "flow_days_after": null,
+   "flow_days_n": null,
+   "net_buy_days_5": 3,
+   "tags": []
+  },
   {
    "ticker": "122870",
    "name": "와이지엔터테인먼트",
@@ -18,7 +37,8 @@
    "days_since": 0,
    "listed_today": true,
    "sent_runs": [
-    "1214am"
+    "1214am",
+    "1214pm"
    ],
    "ret_since": null,
    "ret_to": null,
@@ -35,7 +55,7 @@
    "cap_tier": "mid",
    "first_sent": "20261211",
    "days_since": 1,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1211pm",
     "1214am"
@@ -114,7 +134,7 @@
    "cap_tier": "mid",
    "first_sent": "20261211",
    "days_since": 1,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1211pm",
     "1214am"
@@ -174,7 +194,7 @@
    "cap_tier": "small",
    "first_sent": "20261210",
    "days_since": 2,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1210am",
     "1210pm",
@@ -285,7 +305,8 @@
     "1210pm",
     "1211am",
     "1211pm",
-    "1214am"
+    "1214am",
+    "1214pm"
    ],
    "ret_since": 2.66,
    "ret_to": "20261211",
@@ -369,7 +390,8 @@
     "1210pm",
     "1211am",
     "1211pm",
-    "1214am"
+    "1214am",
+    "1214pm"
    ],
    "ret_since": -2.99,
    "ret_to": "20261211",
@@ -410,7 +432,8 @@
    "sent_runs": [
     "1210am",
     "1211pm",
-    "1214am"
+    "1214am",
+    "1214pm"
    ],
    "ret_since": -14.07,
    "ret_to": "20261211",
@@ -432,7 +455,8 @@
     "1209pm",
     "1210am",
     "1211pm",
-    "1214am"
+    "1214am",
+    "1214pm"
    ],
    "ret_since": -2.21,
    "ret_to": "20261211",
@@ -523,7 +547,8 @@
     "1210pm",
     "1211am",
     "1211pm",
-    "1214am"
+    "1214am",
+    "1214pm"
    ],
    "ret_since": -3.41,
    "ret_to": "20261211",
@@ -591,7 +616,8 @@
     "1210pm",
     "1211am",
     "1211pm",
-    "1214am"
+    "1214am",
+    "1214pm"
    ],
    "ret_since": -5.2,
    "ret_to": "20261211",
@@ -631,14 +657,15 @@
    "cap_tier": "small",
    "first_sent": "20261208",
    "days_since": 4,
-   "listed_today": false,
+   "listed_today": true,
    "sent_runs": [
     "1208am",
     "1209am",
     "1209pm",
     "1210pm",
     "1211am",
-    "1211pm"
+    "1211pm",
+    "1214pm"
    ],
    "ret_since": 4.34,
    "ret_to": "20261211",
@@ -655,7 +682,7 @@
    "cap_tier": "mid",
    "first_sent": "20261208",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1208am",
     "1208pm",
@@ -821,11 +848,12 @@
    "cap_tier": "small",
    "first_sent": "20261208",
    "days_since": 4,
-   "listed_today": false,
+   "listed_today": true,
    "sent_runs": [
     "1208am",
     "1208pm",
-    "1209am"
+    "1209am",
+    "1214pm"
    ],
    "ret_since": 14.6,
    "ret_to": "20261211",
@@ -906,7 +934,7 @@
    "cap_tier": "mid",
    "first_sent": "20261208",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1208am",
     "1211pm",
@@ -945,77 +973,104 @@
  ],
  "largecap_zone": [
   {
+   "ticker": "267250",
+   "name": "HD현대",
+   "disparity": 120.09149828440717,
+   "change_pct": -0.06345177664974777,
+   "net_buy_days": 1,
+   "value": null,
+   "bar_date": "20261214"
+  },
+  {
    "ticker": "018260",
    "name": "삼성에스디에스",
-   "disparity": 122.5969460617379,
-   "change_pct": -6.060606060606055,
+   "disparity": 119.38675655104925,
+   "change_pct": -1.6129032258064502,
    "net_buy_days": 4,
-   "value": 176650638750.0,
-   "bar_date": "20261211"
-  },
-  {
-   "ticker": "064400",
-   "name": "LG씨엔에스",
-   "disparity": 117.41407946850646,
-   "change_pct": -4.469854469854473,
-   "net_buy_days": 4,
-   "value": 152140867600.0,
-   "bar_date": "20261211"
-  },
-  {
-   "ticker": "034730",
-   "name": "SK",
-   "disparity": 112.78231851816028,
-   "change_pct": -3.316749585406298,
-   "net_buy_days": 4,
-   "value": 91386831000.0,
-   "bar_date": "20261211"
-  },
-  {
-   "ticker": "051910",
-   "name": "LG화학",
-   "disparity": 112.33939502657128,
-   "change_pct": -3.4682080924855474,
-   "net_buy_days": 4,
-   "value": 52096592000.0,
-   "bar_date": "20261211"
-  },
-  {
-   "ticker": "006260",
-   "name": "LS",
-   "disparity": 113.45721448323987,
-   "change_pct": -4.978354978354982,
-   "net_buy_days": 4,
-   "value": 49435430000.0,
-   "bar_date": "20261211"
+   "value": null,
+   "bar_date": "20261214"
   },
   {
    "ticker": "272210",
    "name": "한화시스템",
-   "disparity": 116.69682658780951,
-   "change_pct": -2.507374631268433,
+   "disparity": 117.25249357550416,
+   "change_pct": 1.8154311649016597,
    "net_buy_days": 4,
-   "value": 28812470600.0,
-   "bar_date": "20261211"
+   "value": null,
+   "bar_date": "20261214"
   },
   {
-   "ticker": "003550",
-   "name": "LG",
-   "disparity": 112.72344900105153,
-   "change_pct": -0.9242144177449174,
-   "net_buy_days": 5,
-   "value": 19449461250.0,
-   "bar_date": "20261211"
+   "ticker": "064400",
+   "name": "LG씨엔에스",
+   "disparity": 116.15842085284069,
+   "change_pct": -0.10881392818280489,
+   "net_buy_days": 4,
+   "value": null,
+   "bar_date": "20261214"
+  },
+  {
+   "ticker": "051910",
+   "name": "LG화학",
+   "disparity": 115.71756013975121,
+   "change_pct": 3.792415169660668,
+   "net_buy_days": 4,
+   "value": null,
+   "bar_date": "20261214"
   },
   {
    "ticker": "010130",
    "name": "고려아연",
-   "disparity": 114.67353147671426,
-   "change_pct": -1.9019019019019034,
+   "disparity": 112.77758400186025,
+   "change_pct": -1.0204081632653073,
    "net_buy_days": 4,
-   "value": 10939524500.0,
-   "bar_date": "20261211"
+   "value": null,
+   "bar_date": "20261214"
+  },
+  {
+   "ticker": "006260",
+   "name": "LS",
+   "disparity": 112.5751567097352,
+   "change_pct": 0.2277904328018332,
+   "net_buy_days": 4,
+   "value": null,
+   "bar_date": "20261214"
+  },
+  {
+   "ticker": "012330",
+   "name": "현대모비스",
+   "disparity": 111.49975016061104,
+   "change_pct": 2.493438320209984,
+   "net_buy_days": 2,
+   "value": null,
+   "bar_date": "20261214"
+  },
+  {
+   "ticker": "207940",
+   "name": "삼성바이오로직스",
+   "disparity": 111.17642736424425,
+   "change_pct": 4.416839199447886,
+   "net_buy_days": 5,
+   "value": null,
+   "bar_date": "20261214"
+  },
+  {
+   "ticker": "377300",
+   "name": "카카오페이",
+   "disparity": 111.01398601398603,
+   "change_pct": 10.274963820549932,
+   "net_buy_days": 3,
+   "value": null,
+   "bar_date": "20261214"
+  },
+  {
+   "ticker": "034730",
+   "name": "SK",
+   "disparity": 110.56817093034397,
+   "change_pct": -1.0291595197255532,
+   "net_buy_days": 4,
+   "value": null,
+   "bar_date": "20261214"
   }
  ],
- "largecap_zone_sort": "value"
+ "largecap_zone_sort": "disparity"
 }
