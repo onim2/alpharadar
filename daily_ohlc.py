@@ -4,7 +4,11 @@
 정본은 KIS 일봉(FHKST03010100) 시장구분 J 다(CLAUDE.md KIS 함정 5). 밤에 받은 당일 봉은
 다음 날 다시 받은 값과 다를 수 있어(11/13 루닛 15,250 → 15,020) 확정 여부(is_final)를 같이 적는다.
 
-    확정 규칙: 받은 시각이 봉 날짜의 다음 달력일 09:00 KST 이후면 is_final=1(CLAUDE.md 함정 5 수집 시각 조건과 같은 값).
+    확정 규칙: 같은 응답에 그보다 뒤 날짜의 봉(다음 거래일)이 있고, 그 날짜 09:00 KST 이후에 받았으면 is_final=1.
+              = 다음 영업일 09:00 이후. 2026-12-14 변경 — 이전 규칙(다음 달력일 09:00)으로 토요일 수신분이
+              통합가(UN)인 채 확정됐다(is_final docstring). 휴장일 달력 대신 응답의 봉 날짜를 증거로 쓴다.
+              price_shadow 경로는 scan_date 바까지만 받으므로, 다음 날 늦게 돈 저녁 런의 당일 봉은 그 런에서
+              확정되지 않고 다음 런(더 뒤 바까지 받는 런 또는 아래 (마) 재조회)에서 확정된다.
               근거: 11/17 실측에서 익일 03:04 수신분까지 통합가(UN), 정규장 값이 확인된 가장 이른 수신은 09:22.
               09:00~09:22 사이 수신분의 오판은 다음 재조회 때 '확정값 변경' 경고로 드러난다.
               first_close(처음 받은 종가)와 확정 종가의 차이를 런마다 로그로 남겨 경계를 계속 검증한다.
@@ -50,7 +54,7 @@ STOCK_TR = "FHKST03010100"
 INDEX_PATH = "/uapi/domestic-stock/v1/quotations/inquire-daily-indexchartprice"
 INDEX_TR = "FHKUP03500100"
 INDICES = {"KOSPI": ("0001", "KS11"), "KOSDAQ": ("1001", "KQ11")}   # ticker: (KIS 업종코드, FDR 심볼)
-FINAL_HHMM = (9, 0)              # 실측 근거는 위 docstring — 다음 달력일 이 시각 이후에 받은 봉을 확정으로 본다
+FINAL_HHMM = (9, 0)              # 실측 근거는 위 docstring — 다음 거래일(응답의 뒤 봉 날짜) 이 시각 이후에 받은 봉을 확정으로 본다
 MARKET_CLOSE_HHMM = (15, 40)     # 이 전이면 오늘 행은 장중 현재가 — 버린다(KIS 함정 6)
 VALUE_COLS = ["open", "high", "low", "close", "volume", "value"]
 STALE_DAYS = 4                   # 봉 날짜가 이보다 오래됐는데 kis_j 행이 미확정이면 경고(주말 포함 여유)
@@ -111,9 +115,17 @@ def ensure_schema(con):
 
 # ── 확정 규칙 ────────────────────────────────────────────────────────────────
 
-def is_final(bar_date: str, now: datetime) -> int:
-    d = datetime.strptime(bar_date, "%Y%m%d").replace(tzinfo=KST)
-    return int(now >= d + timedelta(days=1, hours=FINAL_HHMM[0], minutes=FINAL_HHMM[1]))
+def is_final(bar_date: str, now: datetime, latest_bar: str | None = None) -> int:
+    """두 조건을 다 만족해야 확정이다.
+    (1) 같은 응답에 이 봉보다 뒤 날짜의 봉이 있다(latest_bar > bar_date) — 다음 거래일이 시작됐다는 증거.
+    (2) 그 뒤 봉 날짜의 09:00 KST 이후에 받았다. 즉 '다음 영업일 09:00 이후'.
+        (2)가 없으면 주말·휴장일에 받은 값을 확정으로 잘못 올린다: 12/11(금) 봉을 12/12(토) 09:47 에 받은 값이
+        통합가(UN)였다(재조회 안 된 201행 중 197행이 FDR UN 스냅숏과 일치, 12/14 실측). 12/14(월) 재수신 값은 달랐다.
+        달력 대신 응답을 증거로 쓰므로 평일 휴장도 같은 규칙으로 막힌다. latest_bar 를 모르면(None) 확정하지 않는다."""
+    if latest_bar is None or latest_bar <= bar_date:
+        return 0
+    nxt = datetime.strptime(latest_bar, "%Y%m%d").replace(tzinfo=KST)     # 다음 거래일(이상)
+    return int(now >= nxt + timedelta(hours=FINAL_HHMM[0], minutes=FINAL_HHMM[1]))
 
 
 def drop_intraday(bars: dict, now: datetime) -> dict:
@@ -239,8 +251,11 @@ def store(con, tk, bars, src, now, stats):
     """한 종목의 봉들을 확정 규칙대로 넣는다. stats 를 갱신한다."""
     ts = now.strftime("%Y-%m-%d %H:%M:%S")
     index = tk in INDICES
+    today = now.strftime("%Y%m%d")
+    seen = [d for d in bars if d <= today]       # 장중 행을 버리기 전 — 오늘 봉이 있다는 것 자체가 증거다
+    latest = max(seen) if seen else None
     for d, b in sorted(drop_intraday(bars, now).items()):
-        fin = is_final(d, now) if (src == "kis_j" or index) else 0
+        fin = is_final(d, now, latest) if (src == "kis_j" or index) else 0
         old = con.execute(f"SELECT {', '.join(VALUE_COLS)}, price_src, is_final, first_close "
                           f"FROM {TABLE} WHERE ticker=? AND date=?", (tk, d)).fetchone()
         vals = [b.get(c) for c in VALUE_COLS]
