@@ -1,0 +1,104 @@
+2026-12-15 15:24:58,451 [INFO] __main__ — KIS 토큰 발급 완료
+2026-12-15 15:24:58,921 [INFO] __main__ — config 검증 완료 ✓
+2026-12-15 15:24:58,921 [INFO] __main__ — KIS 조회 도메인: 실전 (https://openapi.koreainvestment.com:9443)
+2026-12-15 15:24:58,921 [INFO] __main__ — ============================================================
+2026-12-15 15:24:58,921 [INFO] __main__ — AlphaRadar v3.3.1  |  기준일: 20261215  |  런: am
+2026-12-15 15:24:58,921 [INFO] __main__ — S = T×0.3 + S_text×0.4 + D×0.3
+2026-12-15 15:24:58,921 [INFO] __main__ — ============================================================
+2026-12-15 15:24:58,922 [INFO] __main__ — ▶ Step 0: 유니버스 필터링
+2026-12-15 15:24:59,172 [INFO] __main__ — FDR 데이터 수집: 20260611 ~ 20261215 (아침 회차 — 시세는 20261215 미만 바만 사용)
+2026-12-15 15:25:00,925 [INFO] __main__ — master universe 메타: 캐시 사용 2760개 (year=2026)
+2026-12-15 15:25:00,927 [INFO] __main__ — master 보강: 등급 831개 | FnGuide/KSIC 2528개 | 섹터(fg_industry) 2528개
+2026-12-15 15:25:00,928 [INFO] __main__ — KOSPI: 934개 | 섹터정보 827개 (DART +824개 보완)
+2026-12-15 15:25:00,928 [INFO] __main__ — KOSDAQ: 1837개 | 섹터정보 1729개
+2026-12-15 15:25:00,928 [INFO] __main__ — 전체: 2771개
+2026-12-15 15:27:28,759 [WARNING] __main__ — KIS 속도 제한 → 2초 대기 (1/3)
+2026-12-15 15:30:31,990 [INFO] __main__ — 사전 계산 탈락·대체: 시총 계산 0 · 계산 불가 탈락 0 · 시총 결측 탈락 0 · 시총 미달 1886 · 예외 0
+2026-12-15 15:30:31,992 [INFO] __main__ — DART corp_code 매핑: 828/856개 (96%)
+2026-12-15 15:30:31,992 [INFO] __main__ — 유효 유니버스: 856개
+2026-12-15 15:30:32,001 [INFO] __main__ — FDR 종가 재조회: 20261214 pm 저장 854 · 대조 851 · 불일치 6 (0.7%) · 차 중앙 +0.24% · 최대 448730 +0.45%
+2026-12-15 15:30:32,001 [INFO] __main__ —   → 856개
+2026-12-15 15:30:32,001 [INFO] __main__ — ▶ Step 1: 신호 탐지
+2026-12-15 15:30:32,001 [INFO] __main__ — NaverClient: 3개 키 로드 (DataLab·검색 독립 회전)
+2026-12-15 15:30:32,001 [INFO] __main__ — 관심 지수 및 부정 뉴스 비율 조회 중...
+2026-12-15 15:31:04,851 [INFO] __main__ — 뉴스 시점 제외 [PS일렉트로닉스]: 3건 (>14일/파싱실패)
+2026-12-15 15:31:22,276 [INFO] __main__ — 뉴스 시점 제외 [맥쿼리인프라]: 4건 (>14일/파싱실패)
+2026-12-15 15:32:13,507 [INFO] __main__ — 뉴스 시점 제외 [인제니아테라퓨틱스(Reg.S)]: 9건 (>14일/파싱실패)
+2026-12-15 15:32:29,002 [INFO] __main__ — 뉴스 시점 제외 [미래에셋증권2우B]: 14건 (>14일/파싱실패)
+2026-12-15 15:33:16,700 [INFO] __main__ — 뉴스 시점 제외 [삼성FN리츠]: 4건 (>14일/파싱실패)
+2026-12-15 15:33:47,816 [INFO] __main__ — 부정 키워드 감지: 8개 종목 (neg_ratio > 0)
+2026-12-15 15:33:47,817 [INFO] __main__ — 엔진B shadow: 조회 499 · 현행 B 35 · 영업일 B 211 · 겹침 34 · DataLab 마지막 점 2026-12-14
+2026-12-15 15:33:47,821 [INFO] __main__ — 수급일수충족·합계음수 제외: 56개
+2026-12-15 15:33:47,821 [INFO] __main__ — 수급 결측(KIS 조회 실패, Engine A 미판정): 0개
+2026-12-15 15:33:48,981 [INFO] __main__ — 뉴스 시점 제외 [현대차2우B]: 14건 (>14일/파싱실패)
+2026-12-15 15:33:54,039 [INFO] __main__ — 뉴스 시점 제외 [삼성전기우]: 10건 (>14일/파싱실패)
+2026-12-15 15:33:57,176 [INFO] __main__ — 뉴스 시점 제외 [맵스리얼티]: 9건 (>14일/파싱실패)
+2026-12-15 15:33:57,812 [INFO] __main__ — 뉴스 시점 제외 [한국쉘석유]: 5건 (>14일/파싱실패)
+2026-12-15 15:33:57,896 [INFO] __main__ — 뉴스 시점 제외 [CJ4우(전환)]: 13건 (>14일/파싱실패)
+2026-12-15 15:34:01,109 [INFO] __main__ — 뉴스 시점 제외 [대신증권우]: 15건 (>14일/파싱실패)
+2026-12-15 15:34:03,948 [INFO] __main__ — 뉴스 시점 제외 [한화3우B]: 11건 (>14일/파싱실패)
+2026-12-15 15:34:03,964 [INFO] __main__ — 뉴스 시점 제외 [삼영무역]: 8건 (>14일/파싱실패)
+2026-12-15 15:34:05,829 [INFO] __main__ — 뉴스 시점 제외 [현대차3우B]: 15건 (>14일/파싱실패)
+2026-12-15 15:34:06,518 [INFO] __main__ — 뉴스 시점 제외 [서울가스]: 6건 (>14일/파싱실패)
+2026-12-15 15:34:07,100 [INFO] __main__ — 뉴스 시점 제외 [천일고속]: 12건 (>14일/파싱실패)
+2026-12-15 15:34:09,000 [INFO] __main__ — 뉴스 시점 제외 [삼영전자]: 10건 (>14일/파싱실패)
+2026-12-15 15:34:09,001 [INFO] __main__ — 뉴스 시점 제외 [송원산업]: 8건 (>14일/파싱실패)
+2026-12-15 15:34:10,267 [INFO] __main__ — 뉴스 시점 제외 [모토닉]: 9건 (>14일/파싱실패)
+2026-12-15 15:34:10,906 [INFO] __main__ — 뉴스 시점 제외 [SK우]: 13건 (>14일/파싱실패)
+2026-12-15 15:34:11,526 [INFO] __main__ — 뉴스 시점 제외 [PKC]: 10건 (>14일/파싱실패)
+2026-12-15 15:34:15,952 [INFO] __main__ — 뉴스 시점 제외 [삼지전자]: 1건 (>14일/파싱실패)
+2026-12-15 15:34:20,963 [INFO] __main__ — 뉴스 시점 제외 [케이티알파]: 14건 (>14일/파싱실패)
+2026-12-15 15:34:21,643 [INFO] __main__ — 뉴스 시점 제외 [인피니트헬스케어]: 4건 (>14일/파싱실패)
+2026-12-15 15:34:22,234 [INFO] __main__ — 뉴스 시점 제외 [서호전기]: 12건 (>14일/파싱실패)
+2026-12-15 15:34:22,285 [INFO] __main__ — 뉴스 시점 제외 [필에너지]: 1건 (>14일/파싱실패)
+2026-12-15 15:34:22,920 [INFO] __main__ — 뉴스 시점 제외 [삼목에스폼]: 2건 (>14일/파싱실패)
+2026-12-15 15:34:23,045 [INFO] __main__ — POOL_A 후보 부정뉴스 2차 조회: 165개
+2026-12-15 15:34:23,047 [INFO] __main__ — POOL_A: 453개 (A:418 B:10 동시:25) | 부정게이트 제외:4
+  대형:37 중형:211 소형:205
+2026-12-15 15:34:23,051 [INFO] __main__ — 대조군 표본(무신호): 40개 / 모집단 403개 → pool_history
+2026-12-15 15:34:23,052 [INFO] __main__ —   → POOL_A: 453개
+2026-12-15 15:34:23,053 [INFO] __main__ — ▶ Step 2: 하드 필터링
+2026-12-15 15:34:23,054 [INFO] __main__ — 하드 필터 제거: 437개 | 과열배제 116 | 이격도상한 20 | 이격도하한 10 | MA추세 222 | RSI과열 11 | 거래대금 58
+2026-12-15 15:34:23,055 [INFO] __main__ — 과열 gated 기록: 116개 → gated_tickers
+2026-12-15 15:34:23,057 [INFO] __main__ — 대조군 표본(필터탈락): 161개 / 모집단 437개 → pool_history
+2026-12-15 15:34:23,057 [INFO] __main__ — POOL_B: 16개 | 대형:0 중형:10 소형:6
+2026-12-15 15:34:23,057 [INFO] __main__ —   → POOL_B: 16개
+2026-12-15 15:34:23,057 [INFO] __main__ — ▶ Step 3: 스코어링 (FinBERT 감성 분석)
+2026-12-15 15:34:23,057 [INFO] __main__ — NaverClient: 3개 키 로드 (DataLab·검색 독립 회전)
+2026-12-15 15:34:23,057 [INFO] __main__ — 텍스트 신규 수집: 16종목 (캐시 적중 0종목)
+2026-12-15 15:34:42,045 [INFO] __main__ — 기사 보존(수집): 147건 (16종목) → news_articles
+2026-12-15 15:34:42,047 [INFO] __main__ — 공시 보존(수집): 40건 (16종목) → dart_filings
+2026-12-15 15:34:42,047 [INFO] __main__ — 수집 완료: 뉴스 147건 | 공시 40건
+2026-12-15 15:34:42,048 [INFO] __main__ — FinBERT 감성 분석 (finbert 모드)...
+2026-12-15 15:34:42,048 [INFO] __main__ — FinBERT 로딩: snunlp/KR-FinBert-SC (CPU, batch=8)
+2026-12-15 15:34:42,149 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-15 15:34:42,248 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC "HTTP/1.1 200 OK"
+2026-12-15 15:34:42,368 [INFO] httpx2 — HTTP Request: HEAD https://huggingface.co/snunlp/KR-FinBert-SC/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-12-15 15:34:42,368 [WARNING] huggingface_hub.utils._http — Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-15 15:34:42,606 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC "HTTP/1.1 200 OK"
+2026-12-15 15:34:42,722 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC/commits/main "HTTP/1.1 200 OK"
+2026-12-15 15:34:42,754 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-15 15:34:42,828 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC/discussions?p=0 "HTTP/1.1 200 OK"
+2026-12-15 15:34:42,849 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-15 15:34:42,934 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC/commits/refs%2Fpr%2F3 "HTTP/1.1 200 OK"
+2026-12-15 15:34:42,949 [INFO] httpx2 — HTTP Request: HEAD https://huggingface.co/snunlp/KR-FinBert-SC/resolve/f8586286cc3161fb648e9fee09a456069fd846d0/processor_config.json "HTTP/1.1 404 Not Found"
+2026-12-15 15:34:43,021 [INFO] httpx2 — HTTP Request: HEAD https://huggingface.co/snunlp/KR-FinBert-SC/resolve/refs%2Fpr%2F3/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-12-15 15:34:43,035 [INFO] httpx2 — HTTP Request: HEAD https://huggingface.co/snunlp/KR-FinBert-SC/resolve/f8586286cc3161fb648e9fee09a456069fd846d0/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-15 15:34:43,111 [INFO] httpx2 — HTTP Request: HEAD https://huggingface.co/snunlp/KR-FinBert-SC/resolve/refs%2Fpr%2F3/model.safetensors "HTTP/1.1 200 OK"
+2026-12-15 15:34:43,123 [INFO] httpx2 — HTTP Request: HEAD https://huggingface.co/snunlp/KR-FinBert-SC/resolve/f8586286cc3161fb648e9fee09a456069fd846d0/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-15 15:34:43,124 [INFO] __main__ — FinBERT 로드 완료 (CPU)
+2026-12-15 15:34:46,503 [INFO] __main__ — Phase A.1: 매핑 신뢰도 < 0.5 → 감성 점수 폐기 12건
+2026-12-15 15:34:46,503 [INFO] __main__ — 스코어링: 16개 | 집중:0 | FinBERT:finbert
+2026-12-15 15:34:46,514 [INFO] __main__ —   → 16개
+2026-12-15 15:34:46,514 [INFO] __main__ — 스캔 완료 — 이후 실패해도 DB 는 커밋된다
+2026-12-15 15:34:46,514 [INFO] __main__ — ▶ Step 4: 발송
+2026-12-15 15:34:46,517 [INFO] __main__ — 장세 잔잔 · turb 1.722 · dirn 0.855 · turb_5d 1.756(5) · 봉 20261214 · n 856
+2026-12-15 15:34:46,518 [INFO] __main__ — 발송 순서(11): 1.이수스페셜티케미컬(4) 2.유니퀘스트(4) 3.계룡건설(3) 4.루닛(3) 5.RFHIC(3) 6.심텍홀딩스(3) 7.와이지엔터테인먼트(2) 8.나무가(2) 9.리브스메드(2) 10.신성델타테크(2) 11.케이엠더블유(1)
+2026-12-15 15:34:48,009 [INFO] __main__ — 텔레그램 도착 2026-12-16 00:34:47 KST (message_id 1045)
+2026-12-15 15:34:49,297 [INFO] __main__ — 텔레그램 도착 2026-12-16 00:34:49 KST (message_id 1046)
+2026-12-15 15:34:50,576 [INFO] __main__ — 텔레그램 도착 2026-12-16 00:34:50 KST (message_id 1047)
+2026-12-15 15:34:51,086 [INFO] __main__ — DB 기록: 11개 / 전체 to_send 11개
+2026-12-15 15:34:51,087 [INFO] __main__ — 발송: 11종목 | 신규 0 | 수급 결측 0
+2026-12-15 15:34:51,087 [INFO] __main__ — 완료  |  소요: 592.2초
+2026-12-15 15:34:51,089 [INFO] __main__ — KIS 호출 858회 · 토큰 재발급 0회 · 오류코드 EGW00201×1 (시도 기준) · 재시도 후 최종 실패 0건 · 키 지문 eb9d0251
+2026-12-15 15:34:51,851 [INFO] __main__ — 텔레그램 도착 2026-12-16 00:34:51 KST (message_id 1048)
