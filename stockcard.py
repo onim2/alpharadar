@@ -91,7 +91,8 @@ def main(argv=None) -> int:
         import stockcard_flow as flow
         try:
             flow.collect(flow_tickers, run_type=run_type,
-                         max_rows=(scfg.get("flow", {}) or {}).get("max_rows", 30))
+                         max_rows=(scfg.get("flow", {}) or {}).get("max_rows", 30),
+                         upto=scan_date)
         except Exception as e:
             sc.logger().error(f"수급 적재 실패: {type(e).__name__}: {e}")
             failed.append("flow")
