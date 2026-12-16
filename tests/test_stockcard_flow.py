@@ -365,3 +365,62 @@ def test_스캔_0종목인_날에도_최근_발송_수급은_받는다(db, tmp_p
     (tmp_path / "w.txt").write_text("", encoding="utf-8")
     stockcard.main(["--step", "flow", *_ARGS, "--db", str(db)])
     assert seen["flow"] == ["000010", "000020", "000099"]
+
+
+# ── 회차 날짜 뒤 행 제외 (2026-12-16) ─────────────────────────────────────────
+# 크론이 밀려 회차 다음 날 장중에 돈 런은 KIS 응답에 그날 장중 행을 받는다.
+# 034230 은 12/11 09:51 장중 행이 이후 대상에서 빠져 그대로 굳었다.
+
+RAW_NEXT = dict(RAW_115440, stck_bsop_date="20260917", stck_clpr="9800")
+
+
+def _dates(table="investor_flow_daily"):
+    with ar._conn() as con:
+        return sorted(r[0] for r in con.execute(f"SELECT DISTINCT date FROM {table}"))
+
+
+def test_회차_날짜보다_뒤_행은_적재하지_않는다(db, monkeypatch):
+    monkeypatch.setattr(flow, "fetch_investor_rows", lambda t: [RAW_NEXT, RAW_115440])
+    monkeypatch.setattr(flow, "fdr_closes", lambda t, d: {})
+    s = flow.collect(["115440"], run_type="pm", as_of="2026-09-17 09:50:00", upto="20260916")
+    assert _dates() == ["20260916"] and _dates("investor_flow") == ["20260916"]
+    assert s["after_slot"] == 1 and s["inserted"] == 3
+
+
+def test_회차_날짜와_같은_날_행은_그대로_적재한다(db, monkeypatch):
+    """정상 저녁 런(회차 날짜 = 실제 날짜)의 당일 행은 지금처럼 싣는다."""
+    monkeypatch.setattr(flow, "fetch_investor_rows", lambda t: [RAW_115440])
+    monkeypatch.setattr(flow, "fdr_closes", lambda t, d: {})
+    s = flow.collect(["115440"], run_type="pm", as_of="2026-09-16 18:40:00", upto="20260916")
+    assert _dates() == ["20260916"] and s["after_slot"] == 0 and s["inserted"] == 3
+
+
+def test_upto를_주지_않으면_전부_적재한다(db, monkeypatch):
+    monkeypatch.setattr(flow, "fetch_investor_rows", lambda t: [RAW_NEXT, RAW_115440])
+    monkeypatch.setattr(flow, "fdr_closes", lambda t, d: {})
+    flow.collect(["115440"], run_type="pm", as_of="t")
+    assert _dates() == ["20260916", "20260917"]
+
+
+def test_upto는_하이픈_날짜도_받는다(db, monkeypatch):
+    monkeypatch.setattr(flow, "fetch_investor_rows", lambda t: [RAW_NEXT, RAW_115440])
+    monkeypatch.setattr(flow, "fdr_closes", lambda t, d: {})
+    flow.collect(["115440"], run_type="pm", as_of="t", upto="2026-09-16")
+    assert _dates() == ["20260916"]
+
+
+@pytest.mark.parametrize("argv_date", ["20260916", None])
+def test_진입점은_회차_날짜를_upto로_넘긴다(monkeypatch, argv_date):
+    """워크플로가 쓰는 stockcard.py --step flow 와 stockcard_flow.main() 둘 다."""
+    import stockcard
+    seen = []
+    monkeypatch.setattr(flow, "collect", lambda *a, **k: seen.append(k.get("upto")) or {})
+    monkeypatch.setattr(sc, "resolve_db", lambda p: p)
+    monkeypatch.setattr(sc, "flow_targets", lambda d, c: (["115440"], {}))
+    monkeypatch.setattr(sc, "describe_flow_origin", lambda o: "")
+    monkeypatch.setattr(ar, "today_kst", lambda: "20260917")
+    argv = ["--db", "x.db"] + (["--date", argv_date] if argv_date else [])
+    flow.main(argv)
+    stockcard.main(["--step", "flow"] + argv)
+    want = argv_date or "20260917"
+    assert seen == [want, want]

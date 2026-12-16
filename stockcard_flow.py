@@ -130,10 +130,16 @@ def _classify(existing: dict, key, as_of: str) -> str:
     return "updated" if as_of > prev else "skipped"
 
 
-def collect(tickers, run_type=None, as_of=None, max_rows=30) -> dict:
+def collect(tickers, run_type=None, as_of=None, max_rows=30, upto=None) -> dict:
     """대상 종목의 수급을 적재하고 통계를 돌려준다.
 
     한 종목이 실패해도 나머지는 계속한다 — 이 레이어는 발송에 영향을 주면 안 된다.
+
+    upto(YYYYMMDD, 회차 날짜)를 주면 그 날짜보다 뒤 날짜의 행은 적재하지 않는다.
+    KIS 응답은 실행 시점의 최근 행을 주므로, 크론이 밀려 다음 날 장중에 돈 런은
+    회차 다음 날의 장중 행(현재가·잠정 수급)을 받는다. 그 종목이 이후 대상에서 빠지면
+    장중 값이 그대로 굳는다(034230 12/11 09:51 행, 12/16 발견). 회차 날짜와 실제 날짜가
+    같은 정상 런에는 뒤 날짜 행이 없으므로 동작이 같다.
     """
     log = sc.logger()
     sc.ensure_schema()
@@ -141,7 +147,8 @@ def collect(tickers, run_type=None, as_of=None, max_rows=30) -> dict:
     run_type = run_type or ar.run_type_kst()
 
     stats = {"tickers": 0, "failed": 0, "rows": 0,
-             "inserted": 0, "updated": 0, "skipped": 0}
+             "inserted": 0, "updated": 0, "skipped": 0, "after_slot": 0}
+    upto = str(upto).replace("-", "") if upto else None
 
     with ar._conn() as con:
         for ticker in tickers:
@@ -163,6 +170,11 @@ def collect(tickers, run_type=None, as_of=None, max_rows=30) -> dict:
                     (ticker,))
             }
             window = raws[:max_rows]
+            if upto:
+                kept = [r for r in window
+                        if str(r.get("stck_bsop_date", "")).strip() <= upto]
+                stats["after_slot"] += len(window) - len(kept)
+                window = kept
             # 정규장 종가는 FDR 에서 따로 받는다. KIS 계열과 다른 숫자이고,
             # 지표와 비교 가능한 쪽은 FDR 이다(2026-09-14 이후 두 계열이 갈린다).
             closes = fdr_closes(
@@ -187,6 +199,7 @@ def collect(tickers, run_type=None, as_of=None, max_rows=30) -> dict:
     log.info(
         f"수급 적재: {stats['tickers']}종목 (실패 {stats['failed']}) | "
         f"신규 {stats['inserted']} · 갱신 {stats['updated']} · 무시 {stats['skipped']}"
+        + (f" | 회차 {upto} 뒤 날짜 행 제외 {stats['after_slot']}" if upto else "")
     )
     return stats
 
@@ -219,7 +232,7 @@ def main(argv=None):
         return 0
 
     collect(tickers, run_type=run_type,
-            max_rows=(scfg.get("flow", {}) or {}).get("max_rows", 30))
+            max_rows=(scfg.get("flow", {}) or {}).get("max_rows", 30), upto=scan_date)
     return 0
 
 
