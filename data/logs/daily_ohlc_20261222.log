@@ -1,3 +1,9 @@
 2026-12-21 17:41:23,166 [INFO] daily_ohlc — 시작 20261208~20261222 · shadow 378 · watchlist 1 · briefing 8 · sent 75 · lc 3 · unfinal 378 · 합집합 409 · 조회 31
 2026-12-21 17:41:39,676 [INFO] daily_ohlc — 조회 33 · kis_j 33 · fdr폴백 0 · 실패 0 · KIS 호출 33 · 17초
 2026-12-21 17:41:39,676 [INFO] daily_ohlc — OHLC 확정 전환 0행 · first_close 불일치 0 · 신규 33 · 확정값 변경 0
+2026-12-22 03:16:59,142 [INFO] daily_ohlc — 시작 20261208~20261222 · shadow 288 · watchlist 1 · briefing 8 · sent 75 · lc 4 · unfinal 178 · 합집합 466 · 조회 178
+2026-12-22 03:17:30,565 [INFO] daily_ohlc — 진행 50/180 · 31초 · KIS 호출 50
+2026-12-22 03:18:07,601 [INFO] daily_ohlc — 진행 100/180 · 68초 · KIS 호출 100
+2026-12-22 03:18:37,039 [INFO] daily_ohlc — 진행 150/180 · 97초 · KIS 호출 150
+2026-12-22 03:18:51,827 [INFO] daily_ohlc — 조회 180 · kis_j 180 · fdr폴백 0 · 실패 0 · KIS 호출 180 · 113초
+2026-12-22 03:18:51,827 [INFO] daily_ohlc — OHLC 확정 전환 180행 · first_close 불일치 150 (83.3%) · 차 중앙 -0.45% · 최대 368770 20261221 -3.50% · 신규 0 · 확정값 변경 0
