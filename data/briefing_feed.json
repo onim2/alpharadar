@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-23 am",
- "generated_at": "2026-12-23 02:12:11+0000",
+ "as_of": "2026-12-23 pm",
+ "generated_at": "2026-12-23 15:47:39+0000",
  "window": [
   "20261217",
   "20261218",
@@ -11,12 +11,31 @@
  "regime": "잔잔",
  "items": [
   {
+   "ticker": "013580",
+   "name": "계룡건설",
+   "cap_tier": "small",
+   "first_sent": "20261223",
+   "days_since": 0,
+   "listed_today": true,
+   "sent_runs": [
+    "1223pm"
+   ],
+   "ret_since": null,
+   "ret_to": null,
+   "ret_src": null,
+   "ret_final": null,
+   "flow_days_after": null,
+   "flow_days_n": null,
+   "net_buy_days_5": 3,
+   "tags": []
+  },
+  {
    "ticker": "004310",
    "name": "현대약품",
    "cap_tier": "small",
    "first_sent": "20261222",
    "days_since": 1,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1222pm",
     "1223am"
@@ -39,7 +58,8 @@
    "listed_today": true,
    "sent_runs": [
     "1222pm",
-    "1223am"
+    "1223am",
+    "1223pm"
    ],
    "ret_since": null,
    "ret_to": null,
@@ -56,7 +76,7 @@
    "cap_tier": "small",
    "first_sent": "20261222",
    "days_since": 1,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1222pm",
     "1223am"
@@ -79,7 +99,8 @@
    "listed_today": true,
    "sent_runs": [
     "1222pm",
-    "1223am"
+    "1223am",
+    "1223pm"
    ],
    "ret_since": null,
    "ret_to": null,
@@ -115,7 +136,7 @@
    "cap_tier": "small",
    "first_sent": "20261222",
    "days_since": 1,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1222pm",
     "1223am"
@@ -138,7 +159,8 @@
    "listed_today": true,
    "sent_runs": [
     "1222pm",
-    "1223am"
+    "1223am",
+    "1223pm"
    ],
    "ret_since": null,
    "ret_to": null,
@@ -155,7 +177,7 @@
    "cap_tier": "mid",
    "first_sent": "20261222",
    "days_since": 1,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1222pm",
     "1223am"
@@ -175,7 +197,7 @@
    "cap_tier": "mid",
    "first_sent": "20261222",
    "days_since": 1,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1222pm",
     "1223am"
@@ -195,7 +217,7 @@
    "cap_tier": "mid",
    "first_sent": "20261222",
    "days_since": 1,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1222pm",
     "1223am"
@@ -215,7 +237,7 @@
    "cap_tier": "mid",
    "first_sent": "20261221",
    "days_since": 2,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1221pm",
     "1222am",
@@ -276,7 +298,7 @@
    "cap_tier": "small",
    "first_sent": "20261218",
    "days_since": 3,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1218pm",
     "1221am",
@@ -298,7 +320,7 @@
    "cap_tier": "mid",
    "first_sent": "20261218",
    "days_since": 3,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1218pm",
     "1221am",
@@ -322,7 +344,7 @@
    "cap_tier": "mid",
    "first_sent": "20261218",
    "days_since": 3,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1218pm",
     "1221am",
@@ -346,7 +368,7 @@
    "cap_tier": "small",
    "first_sent": "20261218",
    "days_since": 3,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1218am",
     "1218pm",
@@ -388,7 +410,7 @@
    "cap_tier": "mid",
    "first_sent": "20261218",
    "days_since": 3,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1218pm",
     "1221am",
@@ -431,7 +453,7 @@
    "cap_tier": "mid",
    "first_sent": "20261218",
    "days_since": 3,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1218am",
     "1221am",
@@ -600,7 +622,7 @@
    "cap_tier": "small",
    "first_sent": "20261217",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1217am",
     "1217pm",
@@ -627,7 +649,7 @@
    "cap_tier": "mid",
    "first_sent": "20261217",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1217am",
     "1217pm",
@@ -656,7 +678,8 @@
     "1217pm",
     "1218am",
     "1222pm",
-    "1223am"
+    "1223am",
+    "1223pm"
    ],
    "ret_since": 2.8,
    "ret_to": "20261222",
@@ -712,7 +735,7 @@
    "cap_tier": "small",
    "first_sent": "20261217",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1217pm",
     "1218am",
@@ -778,7 +801,7 @@
    "cap_tier": "mid",
    "first_sent": "20261217",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1217am",
     "1218pm",
@@ -929,7 +952,7 @@
    "cap_tier": "mid",
    "first_sent": "20261217",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1217pm",
     "1218am",
@@ -965,7 +988,8 @@
     "1221pm",
     "1222am",
     "1222pm",
-    "1223am"
+    "1223am",
+    "1223pm"
    ],
    "ret_since": 4.45,
    "ret_to": "20261222",
@@ -1003,7 +1027,7 @@
    "cap_tier": "small",
    "first_sent": "20261217",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1217am",
     "1217pm",
@@ -1075,7 +1099,7 @@
    "cap_tier": "mid",
    "first_sent": "20261217",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1217am",
     "1222pm",
@@ -1096,7 +1120,7 @@
    "cap_tier": "small",
    "first_sent": "20261217",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1217am",
     "1221pm",
@@ -1154,32 +1178,41 @@
  ],
  "largecap_zone": [
   {
-   "ticker": "005380",
-   "name": "현대차",
-   "disparity": 113.09469868599908,
-   "change_pct": -2.500000000000002,
-   "net_buy_days": 3,
-   "value": 488389867750.0,
-   "bar_date": "20261222"
-  },
-  {
    "ticker": "012330",
    "name": "현대모비스",
-   "disparity": 119.03643561698986,
-   "change_pct": -1.114827201783719,
-   "net_buy_days": 4,
-   "value": 192961930000.0,
-   "bar_date": "20261222"
+   "disparity": 117.88079470198676,
+   "change_pct": 0.33821871476888976,
+   "net_buy_days": null,
+   "value": null,
+   "bar_date": "20261223"
+  },
+  {
+   "ticker": "005380",
+   "name": "현대차",
+   "disparity": 113.83427596732203,
+   "change_pct": 1.6025641025640969,
+   "net_buy_days": null,
+   "value": null,
+   "bar_date": "20261223"
+  },
+  {
+   "ticker": "000270",
+   "name": "기아",
+   "disparity": 110.92046830843762,
+   "change_pct": 3.9735099337748325,
+   "net_buy_days": null,
+   "value": null,
+   "bar_date": "20261223"
   },
   {
    "ticker": "307950",
    "name": "현대오토에버",
-   "disparity": 112.5933178313548,
-   "change_pct": -4.365904365904361,
-   "net_buy_days": 2,
-   "value": 42503720500.0,
-   "bar_date": "20261222"
+   "disparity": 110.88941290283572,
+   "change_pct": -0.3260869565217428,
+   "net_buy_days": null,
+   "value": null,
+   "bar_date": "20261223"
   }
  ],
- "largecap_zone_sort": "value"
+ "largecap_zone_sort": "disparity"
 }
