@@ -120,3 +120,105 @@
 2026-12-23 01:38:51,810 [INFO] track_outcomes —   가격 조회 고유 종목 913개 (기존 493 + 대조군 추가 420)
 2026-12-23 01:38:51,812 [INFO] track_outcomes —   가격 조회 종료일 2026-12-22 (KST 오늘 2026-12-23 10:38 — 당일 바 제외)
 2026-12-23 01:57:38,242 [INFO] track_outcomes — outcomes 적재: 신규 330건 | 갱신(신규+보완) 330건
+2026-12-23 15:05:23,737 [WARNING] __main__ — KIS 토큰 발급 실패: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /oauth2/tokenP (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapi.koreainvestment.com', port=9443) at 0x7f8614b1d4d0>, 'Connection to openapi.koreainvestment.com timed out. (connect timeout=10)'))
+2026-12-23 15:05:23,737 [WARNING] __main__ — 최근 거래일: KIS 일봉 응답이 비었다 — FDR 로 본다
+2026-12-23 15:05:26,347 [INFO] __main__ — FDR 당일 봉 첫 감지 00:05:26 KST — 회차 20261223 · 005930 · 대기 0회 (가드 미발동)
+2026-12-23 15:05:26,354 [INFO] __main__ — config 검증 완료 ✓
+2026-12-23 15:05:26,354 [INFO] __main__ — KIS 조회 도메인: 실전 (https://openapi.koreainvestment.com:9443)
+2026-12-23 15:05:26,354 [INFO] __main__ — ============================================================
+2026-12-23 15:05:26,354 [INFO] __main__ — AlphaRadar v3.3.1  |  기준일: 20261223  |  런: pm
+2026-12-23 15:05:26,354 [INFO] __main__ — S = T×0.3 + S_text×0.4 + D×0.3
+2026-12-23 15:05:26,354 [INFO] __main__ — ============================================================
+2026-12-23 15:05:26,354 [INFO] __main__ — ▶ Step 0: 유니버스 필터링
+2026-12-23 15:05:26,354 [INFO] __main__ — FDR 데이터 수집: 20260619 ~ 20261223
+2026-12-23 15:05:28,069 [INFO] __main__ — master universe 메타: 캐시 사용 2760개 (year=2026)
+2026-12-23 15:05:28,071 [INFO] __main__ — master 보강: 등급 831개 | FnGuide/KSIC 2527개 | 섹터(fg_industry) 2527개
+2026-12-23 15:05:28,072 [INFO] __main__ — KOSPI: 934개 | 섹터정보 827개 (DART +824개 보완)
+2026-12-23 15:05:28,072 [INFO] __main__ — KOSDAQ: 1840개 | 섹터정보 1728개
+2026-12-23 15:05:28,072 [INFO] __main__ — 전체: 2774개
+2026-12-23 15:05:38,979 [WARNING] __main__ — KIS 토큰 발급 실패: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /oauth2/tokenP (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapi.koreainvestment.com', port=9443) at 0x7f8610bd2cd0>, 'Connection to openapi.koreainvestment.com timed out. (connect timeout=10)'))
+2026-12-23 15:05:48,993 [WARNING] __main__ — KIS 토큰 발급 실패: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /oauth2/tokenP (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapi.koreainvestment.com', port=9443) at 0x7f8612143850>, 'Connection to openapi.koreainvestment.com timed out. (connect timeout=10)'))
+2026-12-23 15:05:48,993 [WARNING] __main__ — KIS 토큰 연속 3회 실패 → 이번 런 KIS 조회 전체 스킵
+2026-12-23 15:05:59,006 [WARNING] __main__ — KIS 토큰 발급 실패: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /oauth2/tokenP (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapi.koreainvestment.com', port=9443) at 0x7f8610a0f050>, 'Connection to openapi.koreainvestment.com timed out. (connect timeout=10)'))
+2026-12-23 15:06:09,018 [WARNING] __main__ — KIS 토큰 발급 실패: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /oauth2/tokenP (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapi.koreainvestment.com', port=9443) at 0x7f86109ec810>, 'Connection to openapi.koreainvestment.com timed out. (connect timeout=10)'))
+2026-12-23 15:06:19,031 [WARNING] __main__ — KIS 토큰 발급 실패: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /oauth2/tokenP (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapi.koreainvestment.com', port=9443) at 0x7f8610a10e50>, 'Connection to openapi.koreainvestment.com timed out. (connect timeout=10)'))
+2026-12-23 15:06:29,044 [WARNING] __main__ — KIS 토큰 발급 실패: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /oauth2/tokenP (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapi.koreainvestment.com', port=9443) at 0x7f8610a1a210>, 'Connection to openapi.koreainvestment.com timed out. (connect timeout=10)'))
+2026-12-23 15:06:39,050 [WARNING] __main__ — KIS 토큰 발급 실패: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /oauth2/tokenP (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapi.koreainvestment.com', port=9443) at 0x7f8610bd1190>, 'Connection to openapi.koreainvestment.com timed out. (connect timeout=10)'))
+2026-12-23 15:06:49,063 [WARNING] __main__ — KIS 토큰 발급 실패: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /oauth2/tokenP (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapi.koreainvestment.com', port=9443) at 0x7f8610a092d0>, 'Connection to openapi.koreainvestment.com timed out. (connect timeout=10)'))
+2026-12-23 15:06:59,070 [WARNING] __main__ — KIS 토큰 발급 실패: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /oauth2/tokenP (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapi.koreainvestment.com', port=9443) at 0x7f86123cbb50>, 'Connection to openapi.koreainvestment.com timed out. (connect timeout=10)'))
+2026-12-23 15:07:09,083 [WARNING] __main__ — KIS 토큰 발급 실패: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /oauth2/tokenP (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapi.koreainvestment.com', port=9443) at 0x7f8610a8c990>, 'Connection to openapi.koreainvestment.com timed out. (connect timeout=10)'))
+2026-12-23 15:07:19,096 [WARNING] __main__ — KIS 토큰 발급 실패: HTTPSConnectionPool(host='openapi.koreainvestment.com', port=9443): Max retries exceeded with url: /oauth2/tokenP (Caused by ConnectTimeoutError(<HTTPSConnection(host='openapi.koreainvestment.com', port=9443) at 0x7f8610a5aad0>, 'Connection to openapi.koreainvestment.com timed out. (connect timeout=10)'))
+2026-12-23 15:11:10,292 [INFO] __main__ — 사전 계산 탈락·대체: 시총 계산 0 · 계산 불가 탈락 0 · 시총 결측 탈락 0 · 시총 미달 1866 · 예외 0
+2026-12-23 15:11:10,294 [INFO] __main__ — DART corp_code 매핑: 848/878개 (96%)
+2026-12-23 15:11:10,294 [INFO] __main__ — 유효 유니버스: 878개
+2026-12-23 15:11:10,303 [INFO] __main__ — FDR 종가 스냅숏: 20261223 pm 878종목 저장(2026-12-24 00:11:10 KST)
+2026-12-23 15:11:10,303 [INFO] __main__ —   → 878개
+2026-12-23 15:11:10,303 [INFO] __main__ — ▶ Step 1: 신호 탐지
+2026-12-23 15:11:10,303 [INFO] __main__ — NaverClient: 3개 키 로드 (DataLab·검색 독립 회전)
+2026-12-23 15:11:10,303 [INFO] __main__ — 관심 지수 및 부정 뉴스 비율 조회 중...
+2026-12-23 15:12:36,849 [INFO] __main__ — 뉴스 시점 제외 [진양홀딩스]: 11건 (>14일/파싱실패)
+2026-12-23 15:13:01,993 [INFO] __main__ — 뉴스 시점 제외 [미래에셋증권2우B]: 13건 (>14일/파싱실패)
+2026-12-23 15:13:39,268 [INFO] __main__ — 뉴스 시점 제외 [서부T&D]: 5건 (>14일/파싱실패)
+2026-12-23 15:14:02,166 [INFO] __main__ — 뉴스 시점 제외 [서울반도체]: 5건 (>14일/파싱실패)
+2026-12-23 15:14:23,103 [INFO] __main__ — 뉴스 시점 제외 [대신증권우]: 13건 (>14일/파싱실패)
+2026-12-23 15:14:24,830 [INFO] __main__ — 뉴스 시점 제외 [현대차2우B]: 8건 (>14일/파싱실패)
+2026-12-23 15:14:40,041 [INFO] __main__ — 뉴스 시점 제외 [현대차우]: 8건 (>14일/파싱실패)
+2026-12-23 15:14:43,500 [INFO] __main__ — 뉴스 시점 제외 [유니셈]: 1건 (>14일/파싱실패)
+2026-12-23 15:14:52,218 [INFO] __main__ — 부정 키워드 감지: 9개 종목 (neg_ratio > 0)
+2026-12-23 15:14:52,220 [INFO] __main__ — 엔진B shadow: 조회 500 · 현행 B 100 · 영업일 B 190 · 겹침 84 · DataLab 마지막 점 2026-12-22
+2026-12-23 15:14:52,223 [INFO] __main__ — 수급일수충족·합계음수 제외: 0개
+2026-12-23 15:14:52,223 [INFO] __main__ — 수급 결측(KIS 조회 실패, Engine A 미판정): 878개 = KIS 비활성(토큰 연속 실패) 867 · 토큰 없음 11
+2026-12-23 15:14:53,384 [INFO] __main__ — 뉴스 시점 제외 [KPX홀딩스]: 9건 (>14일/파싱실패)
+2026-12-23 15:14:53,392 [INFO] __main__ — 뉴스 시점 제외 [한화3우B]: 11건 (>14일/파싱실패)
+2026-12-23 15:14:55,914 [INFO] __main__ — 뉴스 시점 제외 [SK우]: 13건 (>14일/파싱실패)
+2026-12-23 15:14:56,648 [INFO] __main__ — POOL_A 후보 부정뉴스 2차 조회: 19개
+2026-12-23 15:14:56,649 [INFO] __main__ — POOL_A: 176개 (A:76 B:55 동시:45) | 부정게이트 제외:2
+  대형:24 중형:57 소형:95
+2026-12-23 15:14:56,653 [INFO] __main__ — 대조군 표본(무신호): 40개 / 모집단 702개 → pool_history
+2026-12-23 15:14:56,654 [INFO] __main__ —   → POOL_A: 176개
+2026-12-23 15:14:56,654 [INFO] __main__ — ▶ Step 2: 하드 필터링
+2026-12-23 15:14:56,654 [INFO] __main__ — 하드 필터 제거: 168개 | 과열배제 77 | 이격도상한 6 | 이격도하한 6 | MA추세 64 | RSI과열 0 | 거래대금 15
+2026-12-23 15:14:56,655 [INFO] __main__ — 과열 gated 기록: 77개 → gated_tickers
+2026-12-23 15:14:56,657 [INFO] __main__ — 대조군 표본(필터탈락): 107개 / 모집단 168개 → pool_history
+2026-12-23 15:14:56,657 [INFO] __main__ — POOL_B: 8개 | 대형:0 중형:2 소형:6
+2026-12-23 15:14:56,657 [INFO] __main__ —   → POOL_B: 8개
+2026-12-23 15:14:56,657 [INFO] __main__ — ▶ Step 3: 스코어링 (FinBERT 감성 분석)
+2026-12-23 15:14:56,657 [INFO] __main__ — NaverClient: 3개 키 로드 (DataLab·검색 독립 회전)
+2026-12-23 15:14:56,658 [INFO] __main__ — 텍스트 신규 수집: 1종목 (캐시 적중 7종목)
+2026-12-23 15:17:10,079 [INFO] __main__ — 기사 보존(수집): 72건 (8종목) → news_articles
+2026-12-23 15:17:10,080 [INFO] __main__ — 공시 보존(수집): 10건 (8종목) → dart_filings
+2026-12-23 15:17:10,082 [INFO] __main__ — 수집 완료: 뉴스 319건 | 공시 75건
+2026-12-23 15:17:10,082 [INFO] __main__ — FinBERT 감성 분석 (finbert 모드)...
+2026-12-23 15:17:10,082 [INFO] __main__ — FinBERT 로딩: snunlp/KR-FinBert-SC (CPU, batch=8)
+2026-12-23 15:17:10,191 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-23 15:17:10,271 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC "HTTP/1.1 200 OK"
+2026-12-23 15:17:10,383 [INFO] httpx2 — HTTP Request: HEAD https://huggingface.co/snunlp/KR-FinBert-SC/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-12-23 15:17:10,383 [WARNING] huggingface_hub.utils._http — Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-23 15:17:10,509 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC "HTTP/1.1 200 OK"
+2026-12-23 15:17:10,593 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC/commits/main "HTTP/1.1 200 OK"
+2026-12-23 15:17:10,682 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC/discussions?p=0 "HTTP/1.1 200 OK"
+2026-12-23 15:17:10,715 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-23 15:17:10,776 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC/commits/refs%2Fpr%2F3 "HTTP/1.1 200 OK"
+2026-12-23 15:17:10,803 [INFO] httpx2 — HTTP Request: GET https://huggingface.co/api/models/snunlp/KR-FinBert-SC/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-23 15:17:10,856 [INFO] httpx2 — HTTP Request: HEAD https://huggingface.co/snunlp/KR-FinBert-SC/resolve/refs%2Fpr%2F3/model.safetensors.index.json "HTTP/1.1 404 Not Found"
+2026-12-23 15:17:10,899 [INFO] httpx2 — HTTP Request: HEAD https://huggingface.co/snunlp/KR-FinBert-SC/resolve/f8586286cc3161fb648e9fee09a456069fd846d0/processor_config.json "HTTP/1.1 404 Not Found"
+2026-12-23 15:17:10,937 [INFO] httpx2 — HTTP Request: HEAD https://huggingface.co/snunlp/KR-FinBert-SC/resolve/refs%2Fpr%2F3/model.safetensors "HTTP/1.1 200 OK"
+2026-12-23 15:17:10,977 [INFO] httpx2 — HTTP Request: HEAD https://huggingface.co/snunlp/KR-FinBert-SC/resolve/f8586286cc3161fb648e9fee09a456069fd846d0/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-23 15:17:11,057 [INFO] httpx2 — HTTP Request: HEAD https://huggingface.co/snunlp/KR-FinBert-SC/resolve/f8586286cc3161fb648e9fee09a456069fd846d0/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-23 15:17:11,058 [INFO] __main__ — FinBERT 로드 완료 (CPU)
+2026-12-23 15:17:13,778 [INFO] __main__ — Phase A.1: 매핑 신뢰도 < 0.5 → 감성 점수 폐기 6건
+2026-12-23 15:17:13,778 [INFO] __main__ — 스코어링: 8개 | 집중:0 | FinBERT:finbert
+2026-12-23 15:17:13,788 [INFO] __main__ —   → 8개
+2026-12-23 15:17:13,788 [INFO] __main__ — 스캔 완료 — 이후 실패해도 DB 는 커밋된다
+2026-12-23 15:17:13,788 [INFO] __main__ — ▶ Step 4: 발송
+2026-12-23 15:17:13,791 [INFO] __main__ — 장세 잔잔 · turb 1.897 · dirn 1.514 · turb_5d 1.589(5) · 봉 20261223 · n 878
+2026-12-23 15:17:13,792 [INFO] __main__ — 발송 순서(6): 1.삼진제약(결측) 2.케이엔알시스템(결측) 3.신성델타테크(결측) 4.한국정보통신(결측) 5.계룡건설(결측) 6.셀바스AI(결측)
+2026-12-23 15:17:18,487 [INFO] __main__ — 텔레그램 도착 2026-12-24 00:17:18 KST (message_id 1096)
+2026-12-23 15:17:19,699 [INFO] __main__ — 텔레그램 도착 2026-12-24 00:17:19 KST (message_id 1097)
+2026-12-23 15:17:21,897 [INFO] __main__ — 텔레그램 도착 2026-12-24 00:17:21 KST (message_id 1098)
+2026-12-23 15:17:22,404 [INFO] __main__ — DB 기록: 6개 / 전체 to_send 6개
+2026-12-23 15:17:22,404 [INFO] __main__ — 발송: 6종목 | 신규 0 | 수급 결측 6
+2026-12-23 15:17:22,404 [INFO] __main__ — 완료  |  소요: 716.1초
+2026-12-23 15:17:22,405 [INFO] __main__ — KIS 호출 0회 · 토큰 재발급 0회 · 오류코드 없음 (시도 기준) · 재시도 후 최종 실패 878건 · 키 지문 eb9d0251
+KIS 데이터 누락(폴백 전): 000050(KIS 비활성(토큰 연속 실패)), 000070(KIS 비활성(토큰 연속 실패)), 000080(KIS 비활성(토큰 연속 실패)), 000100(KIS 비활성(토큰 연속 실패)), 000120(KIS 비활성(토큰 연속 실패)), 000150(KIS 비활성(토큰 연속 실패)), 000155(KIS 비활성(토큰 연속 실패)), 000210(KIS 비활성(토큰 연속 실패)), 000240(KIS 비활성(토큰 연속 실패)), 000250(KIS 비활성(토큰 연속 실패)), 000270(KIS 비활성(토큰 연속 실패)), 000320(KIS 비활성(토큰 연속 실패)), 000370(KIS 비활성(토큰 연속 실패)), 000400(KIS 비활성(토큰 연속 실패)), 000430(KIS 비활성(토큰 연속 실패)), 000500(KIS 비활성(토큰 연속 실패)), 000540(KIS 비활성(토큰 연속 실패)), 000640(KIS 비활성(토큰 연속 실패)), 000650(KIS 비활성(토큰 연속 실패)), 000660(토큰 없음), 000670(KIS 비활성(토큰 연속 실패)), 000700(KIS 비활성(토큰 연속 실패)), 000720(KIS 비활성(토큰 연속 실패)), 000810(KIS 비활성(토큰 연속 실패)), 000815(KIS 비활성(토큰 연속 실패)), 000880(KIS 비활성(토큰 연속 실패)), 00088K(KIS 비활성(토큰 연속 실패)), 0008Z0(KIS 비활성(토큰 연속 실패)), 000990(KIS 비활성(토큰 연속 실패)), 0009K0(KIS 비활성(토큰 연속 실패)) 외 848건
+2026-12-23 15:17:23,108 [INFO] __main__ — 텔레그램 도착 2026-12-24 00:17:22 KST (message_id 1099)
