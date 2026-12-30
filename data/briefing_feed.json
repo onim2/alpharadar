@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-30 am",
- "generated_at": "2026-12-30 02:18:18+0000",
+ "as_of": "2026-12-30 pm",
+ "generated_at": "2026-12-30 16:07:10+0000",
  "window": [
   "20261223",
   "20261224",
@@ -8,7 +8,7 @@
   "20261229",
   "20261230"
  ],
- "regime": "보통",
+ "regime": "잔잔",
  "items": [
   {
    "ticker": "032190",
@@ -16,7 +16,7 @@
    "cap_tier": "mid",
    "first_sent": "20261230",
    "days_since": 0,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1230am"
    ],
@@ -26,7 +26,7 @@
    "ret_final": null,
    "flow_days_after": null,
    "flow_days_n": null,
-   "net_buy_days_5": null,
+   "net_buy_days_5": 2,
    "tags": []
   },
   {
@@ -37,7 +37,8 @@
    "days_since": 0,
    "listed_today": true,
    "sent_runs": [
-    "1230am"
+    "1230am",
+    "1230pm"
    ],
    "ret_since": null,
    "ret_to": null,
@@ -45,7 +46,26 @@
    "ret_final": null,
    "flow_days_after": null,
    "flow_days_n": null,
-   "net_buy_days_5": 3,
+   "net_buy_days_5": 4,
+   "tags": []
+  },
+  {
+   "ticker": "058610",
+   "name": "에스피지",
+   "cap_tier": "mid",
+   "first_sent": "20261230",
+   "days_since": 0,
+   "listed_today": true,
+   "sent_runs": [
+    "1230pm"
+   ],
+   "ret_since": null,
+   "ret_to": null,
+   "ret_src": null,
+   "ret_final": null,
+   "flow_days_after": null,
+   "flow_days_n": null,
+   "net_buy_days_5": 5,
    "tags": []
   },
   {
@@ -56,7 +76,8 @@
    "days_since": 0,
    "listed_today": true,
    "sent_runs": [
-    "1230am"
+    "1230am",
+    "1230pm"
    ],
    "ret_since": null,
    "ret_to": null,
@@ -75,7 +96,8 @@
    "days_since": 0,
    "listed_today": true,
    "sent_runs": [
-    "1230am"
+    "1230am",
+    "1230pm"
    ],
    "ret_since": null,
    "ret_to": null,
@@ -83,37 +105,18 @@
    "ret_final": null,
    "flow_days_after": null,
    "flow_days_n": null,
-   "net_buy_days_5": null,
+   "net_buy_days_5": 2,
    "tags": []
   },
   {
-   "ticker": "174900",
-   "name": "앱클론",
-   "cap_tier": "mid",
+   "ticker": "170920",
+   "name": "엘티씨",
+   "cap_tier": "small",
    "first_sent": "20261230",
    "days_since": 0,
    "listed_today": true,
    "sent_runs": [
-    "1230am"
-   ],
-   "ret_since": null,
-   "ret_to": null,
-   "ret_src": null,
-   "ret_final": null,
-   "flow_days_after": null,
-   "flow_days_n": null,
-   "net_buy_days_5": 1,
-   "tags": []
-  },
-  {
-   "ticker": "000650",
-   "name": "천일고속",
-   "cap_tier": "small",
-   "first_sent": "20261229",
-   "days_since": 1,
-   "listed_today": false,
-   "sent_runs": [
-    "1229am"
+    "1230pm"
    ],
    "ret_since": null,
    "ret_to": null,
@@ -125,12 +128,109 @@
    "tags": []
   },
   {
+   "ticker": "174900",
+   "name": "앱클론",
+   "cap_tier": "mid",
+   "first_sent": "20261230",
+   "days_since": 0,
+   "listed_today": true,
+   "sent_runs": [
+    "1230am",
+    "1230pm"
+   ],
+   "ret_since": null,
+   "ret_to": null,
+   "ret_src": null,
+   "ret_final": null,
+   "flow_days_after": null,
+   "flow_days_n": null,
+   "net_buy_days_5": 0,
+   "tags": []
+  },
+  {
+   "ticker": "226950",
+   "name": "올릭스",
+   "cap_tier": "mid",
+   "first_sent": "20261230",
+   "days_since": 0,
+   "listed_today": true,
+   "sent_runs": [
+    "1230pm"
+   ],
+   "ret_since": null,
+   "ret_to": null,
+   "ret_src": null,
+   "ret_final": null,
+   "flow_days_after": null,
+   "flow_days_n": null,
+   "net_buy_days_5": 3,
+   "tags": []
+  },
+  {
+   "ticker": "466100",
+   "name": "클로봇",
+   "cap_tier": "mid",
+   "first_sent": "20261230",
+   "days_since": 0,
+   "listed_today": true,
+   "sent_runs": [
+    "1230pm"
+   ],
+   "ret_since": null,
+   "ret_to": null,
+   "ret_src": null,
+   "ret_final": null,
+   "flow_days_after": null,
+   "flow_days_n": null,
+   "net_buy_days_5": 3,
+   "tags": []
+  },
+  {
+   "ticker": "475400",
+   "name": "씨메스로보틱스",
+   "cap_tier": "small",
+   "first_sent": "20261230",
+   "days_since": 0,
+   "listed_today": true,
+   "sent_runs": [
+    "1230pm"
+   ],
+   "ret_since": null,
+   "ret_to": null,
+   "ret_src": null,
+   "ret_final": null,
+   "flow_days_after": null,
+   "flow_days_n": null,
+   "net_buy_days_5": 3,
+   "tags": []
+  },
+  {
+   "ticker": "000650",
+   "name": "천일고속",
+   "cap_tier": "small",
+   "first_sent": "20261229",
+   "days_since": 1,
+   "listed_today": true,
+   "sent_runs": [
+    "1229am",
+    "1230pm"
+   ],
+   "ret_since": null,
+   "ret_to": null,
+   "ret_src": null,
+   "ret_final": null,
+   "flow_days_after": null,
+   "flow_days_n": null,
+   "net_buy_days_5": 2,
+   "tags": []
+  },
+  {
    "ticker": "203650",
    "name": "드림시큐리티",
    "cap_tier": "small",
    "first_sent": "20261229",
    "days_since": 1,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1229pm",
     "1230am"
@@ -141,7 +241,7 @@
    "ret_final": null,
    "flow_days_after": null,
    "flow_days_n": null,
-   "net_buy_days_5": 1,
+   "net_buy_days_5": 2,
    "tags": []
   },
   {
@@ -169,7 +269,7 @@
    "cap_tier": "small",
    "first_sent": "20261229",
    "days_since": 1,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1229pm",
     "1230am"
@@ -199,7 +299,7 @@
    "ret_final": null,
    "flow_days_after": null,
    "flow_days_n": null,
-   "net_buy_days_5": 3,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
@@ -208,9 +308,10 @@
    "cap_tier": "mid",
    "first_sent": "20261229",
    "days_since": 1,
-   "listed_today": false,
+   "listed_today": true,
    "sent_runs": [
-    "1229am"
+    "1229am",
+    "1230pm"
    ],
    "ret_since": null,
    "ret_to": null,
@@ -218,7 +319,7 @@
    "ret_final": null,
    "flow_days_after": null,
    "flow_days_n": null,
-   "net_buy_days_5": 3,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
@@ -232,12 +333,12 @@
     "1228pm",
     "1229am"
    ],
-   "ret_since": null,
-   "ret_to": null,
-   "ret_src": null,
-   "ret_final": null,
-   "flow_days_after": null,
-   "flow_days_n": null,
+   "ret_since": 3.18,
+   "ret_to": "20261229",
+   "ret_src": "daily_ohlc_j",
+   "ret_final": false,
+   "flow_days_after": 1,
+   "flow_days_n": 1,
    "net_buy_days_5": 4,
    "tags": []
   },
@@ -247,17 +348,18 @@
    "cap_tier": "mid",
    "first_sent": "20261224",
    "days_since": 3,
-   "listed_today": false,
+   "listed_today": true,
    "sent_runs": [
-    "1224am"
+    "1224am",
+    "1230pm"
    ],
-   "ret_since": -0.59,
-   "ret_to": "20261228",
+   "ret_since": 2.37,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 1,
-   "net_buy_days_5": 2,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 2,
+   "net_buy_days_5": 3,
    "tags": []
   },
   {
@@ -272,13 +374,13 @@
     "1224pm",
     "1228am"
    ],
-   "ret_since": -1.14,
-   "ret_to": "20261228",
+   "ret_since": 2.01,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 1,
-   "net_buy_days_5": 3,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 2,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
@@ -292,13 +394,13 @@
     "1224am",
     "1224pm"
    ],
-   "ret_since": 15.12,
-   "ret_to": "20261228",
+   "ret_since": 27.54,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 0,
-   "flow_days_n": 1,
-   "net_buy_days_5": 2,
+   "ret_final": false,
+   "flow_days_after": 1,
+   "flow_days_n": 2,
+   "net_buy_days_5": 3,
    "tags": []
   },
   {
@@ -314,12 +416,12 @@
     "1228pm",
     "1229am"
    ],
-   "ret_since": -1.32,
-   "ret_to": "20261228",
+   "ret_since": -1.13,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 1,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 2,
    "net_buy_days_5": 2,
    "tags": []
   },
@@ -333,14 +435,15 @@
    "sent_runs": [
     "1224pm",
     "1229am",
-    "1230am"
+    "1230am",
+    "1230pm"
    ],
-   "ret_since": 7.91,
-   "ret_to": "20261228",
+   "ret_since": 8.47,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 1,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 2,
    "net_buy_days_5": 3,
    "tags": []
   },
@@ -350,20 +453,20 @@
    "cap_tier": "small",
    "first_sent": "20261224",
    "days_since": 3,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1224am",
     "1224pm",
     "1229pm",
     "1230am"
    ],
-   "ret_since": 0.0,
-   "ret_to": "20261228",
+   "ret_since": 7.02,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 0,
-   "flow_days_n": 1,
-   "net_buy_days_5": 1,
+   "ret_final": false,
+   "flow_days_after": 1,
+   "flow_days_n": 2,
+   "net_buy_days_5": 2,
    "tags": []
   },
   {
@@ -372,17 +475,18 @@
    "cap_tier": "small",
    "first_sent": "20261224",
    "days_since": 3,
-   "listed_today": false,
+   "listed_today": true,
    "sent_runs": [
-    "1224am"
+    "1224am",
+    "1230pm"
    ],
-   "ret_since": -3.68,
-   "ret_to": "20261228",
+   "ret_since": 0.61,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 1,
-   "net_buy_days_5": 3,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 2,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
@@ -395,15 +499,16 @@
    "sent_runs": [
     "1224pm",
     "1229am",
-    "1230am"
+    "1230am",
+    "1230pm"
    ],
    "ret_since": 7.33,
-   "ret_to": "20261228",
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
+   "ret_final": false,
    "flow_days_after": 1,
-   "flow_days_n": 1,
-   "net_buy_days_5": 4,
+   "flow_days_n": 2,
+   "net_buy_days_5": 3,
    "tags": []
   },
   {
@@ -412,19 +517,20 @@
    "cap_tier": "small",
    "first_sent": "20261224",
    "days_since": 3,
-   "listed_today": false,
+   "listed_today": true,
    "sent_runs": [
     "1224am",
     "1224pm",
     "1228am",
-    "1229am"
+    "1229am",
+    "1230pm"
    ],
-   "ret_since": 0.88,
-   "ret_to": "20261228",
+   "ret_since": 5.88,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 1,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 2,
    "net_buy_days_5": 3,
    "tags": []
   },
@@ -439,12 +545,12 @@
     "1224am",
     "1224pm"
    ],
-   "ret_since": 0.12,
-   "ret_to": "20261228",
+   "ret_since": 6.72,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 1,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 2,
    "net_buy_days_5": 2,
    "tags": []
   },
@@ -454,17 +560,17 @@
    "cap_tier": "small",
    "first_sent": "20261224",
    "days_since": 3,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1224pm",
     "1230am"
    ],
-   "ret_since": 9.5,
-   "ret_to": "20261228",
+   "ret_since": 11.18,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
+   "ret_final": false,
    "flow_days_after": 1,
-   "flow_days_n": 1,
+   "flow_days_n": 2,
    "net_buy_days_5": 1,
    "tags": []
   },
@@ -481,12 +587,12 @@
     "1224pm",
     "1228am"
    ],
-   "ret_since": -3.31,
-   "ret_to": "20261228",
+   "ret_since": 0.14,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 0,
-   "flow_days_n": 2,
+   "ret_final": false,
+   "flow_days_after": 1,
+   "flow_days_n": 3,
    "net_buy_days_5": 3,
    "tags": []
   },
@@ -506,19 +612,19 @@
     "1228pm",
     "1229am"
    ],
-   "ret_since": -1.72,
-   "ret_to": "20261228",
+   "ret_since": -2.46,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
+   "ret_final": false,
    "flow_days_after": 2,
-   "flow_days_n": 2,
+   "flow_days_n": 3,
    "net_buy_days_5": 3,
    "tags": []
   },
   {
    "ticker": "012030",
    "name": "DB",
-   "cap_tier": "small",
+   "cap_tier": "mid",
    "first_sent": "20261223",
    "days_since": 4,
    "listed_today": true,
@@ -527,14 +633,15 @@
     "1228pm",
     "1229am",
     "1229pm",
-    "1230am"
+    "1230am",
+    "1230pm"
    ],
-   "ret_since": -0.61,
-   "ret_to": "20261228",
+   "ret_since": -0.41,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 0,
-   "flow_days_n": 2,
+   "ret_final": false,
+   "flow_days_after": 1,
+   "flow_days_n": 3,
    "net_buy_days_5": 1,
    "tags": []
   },
@@ -544,7 +651,7 @@
    "cap_tier": "small",
    "first_sent": "20261223",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1223pm",
     "1224am",
@@ -555,13 +662,13 @@
     "1229pm",
     "1230am"
    ],
-   "ret_since": -6.71,
-   "ret_to": "20261228",
+   "ret_since": 0.0,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 2,
-   "flow_days_n": 2,
-   "net_buy_days_5": 3,
+   "ret_final": false,
+   "flow_days_after": 3,
+   "flow_days_n": 3,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
@@ -570,21 +677,22 @@
    "cap_tier": "small",
    "first_sent": "20261223",
    "days_since": 4,
-   "listed_today": false,
+   "listed_today": true,
    "sent_runs": [
     "1223am",
     "1223pm",
     "1224am",
     "1224pm",
-    "1229am"
+    "1229am",
+    "1230pm"
    ],
-   "ret_since": -2.62,
-   "ret_to": "20261228",
+   "ret_since": -2.41,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 2,
-   "net_buy_days_5": 3,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 3,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
@@ -601,12 +709,12 @@
     "1228am",
     "1229am"
    ],
-   "ret_since": -2.93,
-   "ret_to": "20261228",
+   "ret_since": 1.06,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 2,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 3,
    "net_buy_days_5": 3,
    "tags": []
   },
@@ -622,13 +730,13 @@
     "1224am",
     "1224pm"
    ],
-   "ret_since": -3.0,
-   "ret_to": "20261228",
+   "ret_since": -2.29,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
+   "ret_final": false,
    "flow_days_after": 2,
-   "flow_days_n": 2,
-   "net_buy_days_5": 3,
+   "flow_days_n": 3,
+   "net_buy_days_5": 2,
    "tags": []
   },
   {
@@ -643,13 +751,13 @@
     "1228pm",
     "1229am"
    ],
-   "ret_since": 0.0,
-   "ret_to": "20261228",
+   "ret_since": 0.27,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 2,
-   "net_buy_days_5": 1,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 3,
+   "net_buy_days_5": 2,
    "tags": []
   },
   {
@@ -668,12 +776,12 @@
     "1228pm",
     "1229am"
    ],
-   "ret_since": -5.67,
-   "ret_to": "20261228",
+   "ret_since": -2.7,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 2,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 3,
    "net_buy_days_5": 3,
    "tags": []
   },
@@ -689,12 +797,12 @@
     "1224am",
     "1229am"
    ],
-   "ret_since": 3.09,
-   "ret_to": "20261228",
+   "ret_since": 1.24,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
+   "ret_final": false,
    "flow_days_after": 2,
-   "flow_days_n": 2,
+   "flow_days_n": 3,
    "net_buy_days_5": 4,
    "tags": []
   },
@@ -708,13 +816,13 @@
    "sent_runs": [
     "1223am"
    ],
-   "ret_since": -2.11,
-   "ret_to": "20261228",
+   "ret_since": 0.96,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 2,
-   "net_buy_days_5": 2,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 3,
+   "net_buy_days_5": 3,
    "tags": []
   },
   {
@@ -727,13 +835,13 @@
    "sent_runs": [
     "1223am"
    ],
-   "ret_since": 0.73,
-   "ret_to": "20261228",
+   "ret_since": -1.66,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
+   "ret_final": false,
    "flow_days_after": 1,
-   "flow_days_n": 2,
-   "net_buy_days_5": 2,
+   "flow_days_n": 3,
+   "net_buy_days_5": 1,
    "tags": []
   },
   {
@@ -748,12 +856,12 @@
     "1224am",
     "1229am"
    ],
-   "ret_since": 8.7,
-   "ret_to": "20261228",
+   "ret_since": 12.72,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
+   "ret_final": false,
    "flow_days_after": 2,
-   "flow_days_n": 2,
+   "flow_days_n": 3,
    "net_buy_days_5": 3,
    "tags": []
   },
@@ -763,19 +871,20 @@
    "cap_tier": "small",
    "first_sent": "20261223",
    "days_since": 4,
-   "listed_today": false,
+   "listed_today": true,
    "sent_runs": [
     "1223am",
     "1223pm",
     "1224am",
-    "1224pm"
+    "1224pm",
+    "1230pm"
    ],
-   "ret_since": 1.04,
-   "ret_to": "20261228",
+   "ret_since": 5.34,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 2,
-   "flow_days_n": 2,
+   "ret_final": false,
+   "flow_days_after": 3,
+   "flow_days_n": 3,
    "net_buy_days_5": 5,
    "tags": []
   },
@@ -789,13 +898,13 @@
    "sent_runs": [
     "1223am"
    ],
-   "ret_since": 12.9,
-   "ret_to": "20261228",
+   "ret_since": 15.04,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 2,
-   "net_buy_days_5": 1,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 3,
+   "net_buy_days_5": 2,
    "tags": []
   },
   {
@@ -809,12 +918,12 @@
     "1223am",
     "1224am"
    ],
-   "ret_since": 8.95,
-   "ret_to": "20261228",
+   "ret_since": 10.39,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 2,
-   "flow_days_n": 2,
+   "ret_final": false,
+   "flow_days_after": 3,
+   "flow_days_n": 3,
    "net_buy_days_5": 4,
    "tags": []
   },
@@ -824,20 +933,21 @@
    "cap_tier": "small",
    "first_sent": "20261223",
    "days_since": 4,
-   "listed_today": false,
+   "listed_today": true,
    "sent_runs": [
     "1223am",
     "1224am",
     "1224pm",
     "1228am",
-    "1229am"
+    "1229am",
+    "1230pm"
    ],
-   "ret_since": -1.46,
-   "ret_to": "20261228",
+   "ret_since": 1.88,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 2,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 3,
    "net_buy_days_5": 4,
    "tags": []
   },
@@ -851,12 +961,12 @@
    "sent_runs": [
     "1223am"
    ],
-   "ret_since": -0.12,
-   "ret_to": "20261228",
+   "ret_since": 2.21,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 2,
-   "flow_days_n": 2,
+   "ret_final": false,
+   "flow_days_after": 3,
+   "flow_days_n": 3,
    "net_buy_days_5": 5,
    "tags": []
   },
@@ -876,12 +986,12 @@
     "1228pm",
     "1229am"
    ],
-   "ret_since": -0.53,
-   "ret_to": "20261228",
+   "ret_since": 2.12,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 2,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 3,
    "net_buy_days_5": 3,
    "tags": []
   },
@@ -899,12 +1009,12 @@
     "1228am",
     "1229am"
    ],
-   "ret_since": 1.23,
-   "ret_to": "20261228",
+   "ret_since": -0.43,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
+   "ret_final": false,
    "flow_days_after": 2,
-   "flow_days_n": 2,
+   "flow_days_n": 3,
    "net_buy_days_5": 4,
    "tags": []
   },
@@ -922,13 +1032,13 @@
     "1228am",
     "1229am"
    ],
-   "ret_since": -4.42,
-   "ret_to": "20261228",
+   "ret_since": -1.63,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 2,
-   "flow_days_n": 2,
-   "net_buy_days_5": 4,
+   "ret_final": false,
+   "flow_days_after": 3,
+   "flow_days_n": 3,
+   "net_buy_days_5": 5,
    "tags": []
   },
   {
@@ -943,12 +1053,12 @@
     "1224am",
     "1224pm"
    ],
-   "ret_since": 2.97,
-   "ret_to": "20261228",
+   "ret_since": 3.94,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
+   "ret_final": false,
    "flow_days_after": 1,
-   "flow_days_n": 2,
+   "flow_days_n": 3,
    "net_buy_days_5": 2,
    "tags": []
   },
@@ -962,12 +1072,12 @@
    "sent_runs": [
     "1223am"
    ],
-   "ret_since": -2.8,
-   "ret_to": "20261228",
+   "ret_since": 1.06,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
+   "ret_final": false,
    "flow_days_after": 1,
-   "flow_days_n": 2,
+   "flow_days_n": 3,
    "net_buy_days_5": 2,
    "tags": []
   },
@@ -981,13 +1091,13 @@
    "sent_runs": [
     "1223am"
    ],
-   "ret_since": -3.85,
-   "ret_to": "20261228",
+   "ret_since": -8.58,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
+   "ret_final": false,
    "flow_days_after": 2,
-   "flow_days_n": 2,
-   "net_buy_days_5": 5,
+   "flow_days_n": 3,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
@@ -1001,12 +1111,12 @@
     "1223am",
     "1224am"
    ],
-   "ret_since": -16.91,
-   "ret_to": "20261228",
+   "ret_since": -15.98,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 1,
-   "flow_days_n": 2,
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 3,
    "net_buy_days_5": 3,
    "tags": []
   },
@@ -1016,16 +1126,17 @@
    "cap_tier": "mid",
    "first_sent": "20261223",
    "days_since": 4,
-   "listed_today": false,
+   "listed_today": true,
    "sent_runs": [
-    "1223am"
+    "1223am",
+    "1230pm"
    ],
-   "ret_since": -3.18,
-   "ret_to": "20261228",
+   "ret_since": 2.95,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 2,
-   "flow_days_n": 2,
+   "ret_final": false,
+   "flow_days_after": 3,
+   "flow_days_n": 3,
    "net_buy_days_5": 3,
    "tags": []
   },
@@ -1035,7 +1146,7 @@
    "cap_tier": "small",
    "first_sent": "20261223",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
     "1223am",
     "1224am",
@@ -1043,61 +1154,52 @@
     "1228am",
     "1230am"
    ],
-   "ret_since": -1.55,
-   "ret_to": "20261228",
+   "ret_since": 4.45,
+   "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
-   "ret_final": true,
-   "flow_days_after": 0,
-   "flow_days_n": 2,
+   "ret_final": false,
+   "flow_days_after": 1,
+   "flow_days_n": 3,
    "net_buy_days_5": 2,
    "tags": []
   }
  ],
  "largecap_zone": [
   {
-   "ticker": "000250",
-   "name": "삼천당제약",
-   "disparity": 118.92305729233126,
-   "change_pct": 21.16484659386375,
-   "net_buy_days": null,
+   "ticker": "247540",
+   "name": "에코프로비엠",
+   "disparity": 117.45346086598786,
+   "change_pct": 8.969465648854968,
+   "net_buy_days": 3,
    "value": null,
-   "bar_date": "20261229"
+   "bar_date": "20261230"
   },
   {
-   "ticker": "009830",
-   "name": "한화솔루션",
-   "disparity": 118.29584775086505,
-   "change_pct": 20.48458149779735,
-   "net_buy_days": null,
+   "ticker": "012330",
+   "name": "현대모비스",
+   "disparity": 115.90582651595578,
+   "change_pct": 0.6507592190889477,
+   "net_buy_days": 5,
    "value": null,
-   "bar_date": "20261229"
-  },
-  {
-   "ticker": "272210",
-   "name": "한화시스템",
-   "disparity": 116.26368780774601,
-   "change_pct": 10.320781032078097,
-   "net_buy_days": null,
-   "value": null,
-   "bar_date": "20261229"
-  },
-  {
-   "ticker": "005380",
-   "name": "현대차",
-   "disparity": 110.5562855891371,
-   "change_pct": 2.6016260162601723,
-   "net_buy_days": null,
-   "value": null,
-   "bar_date": "20261229"
+   "bar_date": "20261230"
   },
   {
    "ticker": "051910",
    "name": "LG화학",
-   "disparity": 110.21133715188623,
-   "change_pct": 4.8872180451127845,
-   "net_buy_days": null,
+   "disparity": 112.20606888476925,
+   "change_pct": 3.046594982078843,
+   "net_buy_days": 5,
    "value": null,
-   "bar_date": "20261229"
+   "bar_date": "20261230"
+  },
+  {
+   "ticker": "005380",
+   "name": "현대차",
+   "disparity": 110.87902523933855,
+   "change_pct": 0.9508716323296307,
+   "net_buy_days": 4,
+   "value": null,
+   "bar_date": "20261230"
   }
  ],
  "largecap_zone_sort": "disparity"
