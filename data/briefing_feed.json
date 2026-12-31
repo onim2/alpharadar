@@ -1,21 +1,21 @@
 {
- "as_of": "2026-12-30 pm",
- "generated_at": "2026-12-30 16:07:10+0000",
+ "as_of": "2026-12-31 am",
+ "generated_at": "2026-12-31 02:01:02+0000",
  "window": [
-  "20261223",
   "20261224",
   "20261228",
   "20261229",
-  "20261230"
+  "20261230",
+  "20261231"
  ],
- "regime": "잔잔",
+ "regime": null,
  "items": [
   {
    "ticker": "032190",
    "name": "다우데이타",
    "cap_tier": "mid",
    "first_sent": "20261230",
-   "days_since": 0,
+   "days_since": 1,
    "listed_today": false,
    "sent_runs": [
     "1230am"
@@ -26,7 +26,7 @@
    "ret_final": null,
    "flow_days_after": null,
    "flow_days_n": null,
-   "net_buy_days_5": 2,
+   "net_buy_days_5": 1,
    "tags": []
   },
   {
@@ -34,8 +34,8 @@
    "name": "SFA반도체",
    "cap_tier": "mid",
    "first_sent": "20261230",
-   "days_since": 0,
-   "listed_today": true,
+   "days_since": 1,
+   "listed_today": false,
    "sent_runs": [
     "1230am",
     "1230pm"
@@ -54,8 +54,8 @@
    "name": "에스피지",
    "cap_tier": "mid",
    "first_sent": "20261230",
-   "days_since": 0,
-   "listed_today": true,
+   "days_since": 1,
+   "listed_today": false,
    "sent_runs": [
     "1230pm"
    ],
@@ -73,8 +73,8 @@
    "name": "비나텍",
    "cap_tier": "mid",
    "first_sent": "20261230",
-   "days_since": 0,
-   "listed_today": true,
+   "days_since": 1,
+   "listed_today": false,
    "sent_runs": [
     "1230am",
     "1230pm"
@@ -85,7 +85,7 @@
    "ret_final": null,
    "flow_days_after": null,
    "flow_days_n": null,
-   "net_buy_days_5": 2,
+   "net_buy_days_5": 3,
    "tags": []
   },
   {
@@ -93,10 +93,29 @@
    "name": "아톤",
    "cap_tier": "small",
    "first_sent": "20261230",
-   "days_since": 0,
-   "listed_today": true,
+   "days_since": 1,
+   "listed_today": false,
    "sent_runs": [
     "1230am",
+    "1230pm"
+   ],
+   "ret_since": null,
+   "ret_to": null,
+   "ret_src": null,
+   "ret_final": null,
+   "flow_days_after": null,
+   "flow_days_n": null,
+   "net_buy_days_5": 3,
+   "tags": []
+  },
+  {
+   "ticker": "170920",
+   "name": "엘티씨",
+   "cap_tier": "small",
+   "first_sent": "20261230",
+   "days_since": 1,
+   "listed_today": false,
+   "sent_runs": [
     "1230pm"
    ],
    "ret_since": null,
@@ -109,31 +128,12 @@
    "tags": []
   },
   {
-   "ticker": "170920",
-   "name": "엘티씨",
-   "cap_tier": "small",
-   "first_sent": "20261230",
-   "days_since": 0,
-   "listed_today": true,
-   "sent_runs": [
-    "1230pm"
-   ],
-   "ret_since": null,
-   "ret_to": null,
-   "ret_src": null,
-   "ret_final": null,
-   "flow_days_after": null,
-   "flow_days_n": null,
-   "net_buy_days_5": 3,
-   "tags": []
-  },
-  {
    "ticker": "174900",
    "name": "앱클론",
    "cap_tier": "mid",
    "first_sent": "20261230",
-   "days_since": 0,
-   "listed_today": true,
+   "days_since": 1,
+   "listed_today": false,
    "sent_runs": [
     "1230am",
     "1230pm"
@@ -144,7 +144,7 @@
    "ret_final": null,
    "flow_days_after": null,
    "flow_days_n": null,
-   "net_buy_days_5": 0,
+   "net_buy_days_5": 1,
    "tags": []
   },
   {
@@ -152,8 +152,8 @@
    "name": "올릭스",
    "cap_tier": "mid",
    "first_sent": "20261230",
-   "days_since": 0,
-   "listed_today": true,
+   "days_since": 1,
+   "listed_today": false,
    "sent_runs": [
     "1230pm"
    ],
@@ -163,7 +163,26 @@
    "ret_final": null,
    "flow_days_after": null,
    "flow_days_n": null,
-   "net_buy_days_5": 3,
+   "net_buy_days_5": 4,
+   "tags": []
+  },
+  {
+   "ticker": "356860",
+   "name": "티엘비",
+   "cap_tier": "mid",
+   "first_sent": "20261230",
+   "days_since": 1,
+   "listed_today": false,
+   "sent_runs": [
+    "1230pm"
+   ],
+   "ret_since": null,
+   "ret_to": null,
+   "ret_src": null,
+   "ret_final": null,
+   "flow_days_after": null,
+   "flow_days_n": null,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
@@ -171,8 +190,8 @@
    "name": "클로봇",
    "cap_tier": "mid",
    "first_sent": "20261230",
-   "days_since": 0,
-   "listed_today": true,
+   "days_since": 1,
+   "listed_today": false,
    "sent_runs": [
     "1230pm"
    ],
@@ -182,7 +201,7 @@
    "ret_final": null,
    "flow_days_after": null,
    "flow_days_n": null,
-   "net_buy_days_5": 3,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
@@ -190,8 +209,8 @@
    "name": "씨메스로보틱스",
    "cap_tier": "small",
    "first_sent": "20261230",
-   "days_since": 0,
-   "listed_today": true,
+   "days_since": 1,
+   "listed_today": false,
    "sent_runs": [
     "1230pm"
    ],
@@ -201,7 +220,7 @@
    "ret_final": null,
    "flow_days_after": null,
    "flow_days_n": null,
-   "net_buy_days_5": 3,
+   "net_buy_days_5": 2,
    "tags": []
   },
   {
@@ -209,8 +228,8 @@
    "name": "천일고속",
    "cap_tier": "small",
    "first_sent": "20261229",
-   "days_since": 1,
-   "listed_today": true,
+   "days_since": 2,
+   "listed_today": false,
    "sent_runs": [
     "1229am",
     "1230pm"
@@ -219,9 +238,9 @@
    "ret_to": null,
    "ret_src": null,
    "ret_final": null,
-   "flow_days_after": null,
-   "flow_days_n": null,
-   "net_buy_days_5": 2,
+   "flow_days_after": 1,
+   "flow_days_n": 1,
+   "net_buy_days_5": 3,
    "tags": []
   },
   {
@@ -229,7 +248,7 @@
    "name": "드림시큐리티",
    "cap_tier": "small",
    "first_sent": "20261229",
-   "days_since": 1,
+   "days_since": 2,
    "listed_today": false,
    "sent_runs": [
     "1229pm",
@@ -239,9 +258,9 @@
    "ret_to": null,
    "ret_src": null,
    "ret_final": null,
-   "flow_days_after": null,
-   "flow_days_n": null,
-   "net_buy_days_5": 2,
+   "flow_days_after": 1,
+   "flow_days_n": 1,
+   "net_buy_days_5": 3,
    "tags": []
   },
   {
@@ -249,7 +268,7 @@
    "name": "에이치브이엠",
    "cap_tier": "mid",
    "first_sent": "20261229",
-   "days_since": 1,
+   "days_since": 2,
    "listed_today": false,
    "sent_runs": [
     "1229am"
@@ -258,9 +277,9 @@
    "ret_to": null,
    "ret_src": null,
    "ret_final": null,
-   "flow_days_after": null,
-   "flow_days_n": null,
-   "net_buy_days_5": 3,
+   "flow_days_after": 1,
+   "flow_days_n": 1,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
@@ -268,7 +287,7 @@
    "name": "지씨지놈",
    "cap_tier": "small",
    "first_sent": "20261229",
-   "days_since": 1,
+   "days_since": 2,
    "listed_today": false,
    "sent_runs": [
     "1229pm",
@@ -278,8 +297,8 @@
    "ret_to": null,
    "ret_src": null,
    "ret_final": null,
-   "flow_days_after": null,
-   "flow_days_n": null,
+   "flow_days_after": 1,
+   "flow_days_n": 1,
    "net_buy_days_5": 2,
    "tags": []
   },
@@ -288,7 +307,7 @@
    "name": "스피어",
    "cap_tier": "mid",
    "first_sent": "20261229",
-   "days_since": 1,
+   "days_since": 2,
    "listed_today": false,
    "sent_runs": [
     "1229am"
@@ -297,8 +316,8 @@
    "ret_to": null,
    "ret_src": null,
    "ret_final": null,
-   "flow_days_after": null,
-   "flow_days_n": null,
+   "flow_days_after": 1,
+   "flow_days_n": 1,
    "net_buy_days_5": 4,
    "tags": []
   },
@@ -307,8 +326,8 @@
    "name": "삼현",
    "cap_tier": "mid",
    "first_sent": "20261229",
-   "days_since": 1,
-   "listed_today": true,
+   "days_since": 2,
+   "listed_today": false,
    "sent_runs": [
     "1229am",
     "1230pm"
@@ -317,9 +336,32 @@
    "ret_to": null,
    "ret_src": null,
    "ret_final": null,
-   "flow_days_after": null,
-   "flow_days_n": null,
+   "flow_days_after": 1,
+   "flow_days_n": 1,
    "net_buy_days_5": 4,
+   "tags": []
+  },
+  {
+   "ticker": "012030",
+   "name": "DB",
+   "cap_tier": "mid",
+   "first_sent": "20261228",
+   "days_since": 3,
+   "listed_today": false,
+   "sent_runs": [
+    "1228pm",
+    "1229am",
+    "1229pm",
+    "1230am",
+    "1230pm"
+   ],
+   "ret_since": 0.21,
+   "ret_to": "20261229",
+   "ret_src": "daily_ohlc_j",
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 2,
+   "net_buy_days_5": 2,
    "tags": []
   },
   {
@@ -327,7 +369,7 @@
    "name": "한국알콜",
    "cap_tier": "small",
    "first_sent": "20261228",
-   "days_since": 2,
+   "days_since": 3,
    "listed_today": false,
    "sent_runs": [
     "1228pm",
@@ -337,323 +379,83 @@
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
-   "flow_days_after": 1,
-   "flow_days_n": 1,
-   "net_buy_days_5": 4,
-   "tags": []
-  },
-  {
-   "ticker": "048410",
-   "name": "현대바이오",
-   "cap_tier": "mid",
-   "first_sent": "20261224",
-   "days_since": 3,
-   "listed_today": true,
-   "sent_runs": [
-    "1224am",
-    "1230pm"
-   ],
-   "ret_since": 2.37,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 2,
-   "flow_days_n": 2,
-   "net_buy_days_5": 3,
-   "tags": []
-  },
-  {
-   "ticker": "060250",
-   "name": "NHN KCP",
-   "cap_tier": "mid",
-   "first_sent": "20261224",
-   "days_since": 3,
-   "listed_today": false,
-   "sent_runs": [
-    "1224am",
-    "1224pm",
-    "1228am"
-   ],
-   "ret_since": 2.01,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
    "flow_days_after": 2,
    "flow_days_n": 2,
    "net_buy_days_5": 4,
    "tags": []
   },
   {
-   "ticker": "060720",
-   "name": "KH바텍",
-   "cap_tier": "small",
-   "first_sent": "20261224",
+   "ticker": "050890",
+   "name": "쏠리드",
+   "cap_tier": "mid",
+   "first_sent": "20261228",
    "days_since": 3,
    "listed_today": false,
    "sent_runs": [
-    "1224am",
-    "1224pm"
-   ],
-   "ret_since": 27.54,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 1,
-   "flow_days_n": 2,
-   "net_buy_days_5": 3,
-   "tags": []
-  },
-  {
-   "ticker": "073490",
-   "name": "LIG아큐버",
-   "cap_tier": "small",
-   "first_sent": "20261224",
-   "days_since": 3,
-   "listed_today": false,
-   "sent_runs": [
-    "1224pm",
-    "1228am",
     "1228pm",
     "1229am"
    ],
-   "ret_since": -1.13,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 2,
-   "flow_days_n": 2,
-   "net_buy_days_5": 2,
-   "tags": []
-  },
-  {
-   "ticker": "108490",
-   "name": "로보티즈",
-   "cap_tier": "mid",
-   "first_sent": "20261224",
-   "days_since": 3,
-   "listed_today": true,
-   "sent_runs": [
-    "1224pm",
-    "1229am",
-    "1230am",
-    "1230pm"
-   ],
-   "ret_since": 8.47,
+   "ret_since": 0.27,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
    "flow_days_after": 2,
    "flow_days_n": 2,
    "net_buy_days_5": 3,
-   "tags": []
-  },
-  {
-   "ticker": "138080",
-   "name": "오이솔루션",
-   "cap_tier": "small",
-   "first_sent": "20261224",
-   "days_since": 3,
-   "listed_today": false,
-   "sent_runs": [
-    "1224am",
-    "1224pm",
-    "1229pm",
-    "1230am"
-   ],
-   "ret_since": 7.02,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 1,
-   "flow_days_n": 2,
-   "net_buy_days_5": 2,
-   "tags": []
-  },
-  {
-   "ticker": "187660",
-   "name": "페니트리움바이오",
-   "cap_tier": "small",
-   "first_sent": "20261224",
-   "days_since": 3,
-   "listed_today": true,
-   "sent_runs": [
-    "1224am",
-    "1230pm"
-   ],
-   "ret_since": 0.61,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 2,
-   "flow_days_n": 2,
-   "net_buy_days_5": 4,
-   "tags": []
-  },
-  {
-   "ticker": "290550",
-   "name": "디케이티",
-   "cap_tier": "mid",
-   "first_sent": "20261224",
-   "days_since": 3,
-   "listed_today": true,
-   "sent_runs": [
-    "1224pm",
-    "1229am",
-    "1230am",
-    "1230pm"
-   ],
-   "ret_since": 7.33,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 1,
-   "flow_days_n": 2,
-   "net_buy_days_5": 3,
-   "tags": []
-  },
-  {
-   "ticker": "348340",
-   "name": "뉴로메카",
-   "cap_tier": "small",
-   "first_sent": "20261224",
-   "days_since": 3,
-   "listed_today": true,
-   "sent_runs": [
-    "1224am",
-    "1224pm",
-    "1228am",
-    "1229am",
-    "1230pm"
-   ],
-   "ret_since": 5.88,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 2,
-   "flow_days_n": 2,
-   "net_buy_days_5": 3,
-   "tags": []
-  },
-  {
-   "ticker": "457190",
-   "name": "이수스페셜티케미컬",
-   "cap_tier": "mid",
-   "first_sent": "20261224",
-   "days_since": 3,
-   "listed_today": false,
-   "sent_runs": [
-    "1224am",
-    "1224pm"
-   ],
-   "ret_since": 6.72,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 2,
-   "flow_days_n": 2,
-   "net_buy_days_5": 2,
-   "tags": []
-  },
-  {
-   "ticker": "493280",
-   "name": "아이엠바이오로직스",
-   "cap_tier": "small",
-   "first_sent": "20261224",
-   "days_since": 3,
-   "listed_today": false,
-   "sent_runs": [
-    "1224pm",
-    "1230am"
-   ],
-   "ret_since": 11.18,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 1,
-   "flow_days_n": 2,
-   "net_buy_days_5": 1,
    "tags": []
   },
   {
    "ticker": "004310",
    "name": "현대약품",
    "cap_tier": "small",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
     "1224am",
     "1224pm",
     "1228am"
    ],
-   "ret_since": 0.14,
+   "ret_since": 2.55,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
    "flow_days_after": 1,
    "flow_days_n": 3,
-   "net_buy_days_5": 3,
+   "net_buy_days_5": 2,
    "tags": []
   },
   {
    "ticker": "005500",
    "name": "삼진제약",
    "cap_tier": "small",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
-    "1223pm",
     "1224am",
     "1224pm",
     "1228am",
     "1228pm",
     "1229am"
    ],
-   "ret_since": -2.46,
+   "ret_since": -1.0,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
    "flow_days_after": 2,
    "flow_days_n": 3,
-   "net_buy_days_5": 3,
-   "tags": []
-  },
-  {
-   "ticker": "012030",
-   "name": "DB",
-   "cap_tier": "mid",
-   "first_sent": "20261223",
-   "days_since": 4,
-   "listed_today": true,
-   "sent_runs": [
-    "1223am",
-    "1228pm",
-    "1229am",
-    "1229pm",
-    "1230am",
-    "1230pm"
-   ],
-   "ret_since": -0.41,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 1,
-   "flow_days_n": 3,
-   "net_buy_days_5": 1,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
    "ticker": "013580",
    "name": "계룡건설",
    "cap_tier": "small",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223pm",
     "1224am",
     "1224pm",
     "1228am",
@@ -662,7 +464,7 @@
     "1229pm",
     "1230am"
    ],
-   "ret_since": 0.0,
+   "ret_since": 3.65,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
@@ -675,18 +477,16 @@
    "ticker": "025770",
    "name": "한국정보통신",
    "cap_tier": "small",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
-    "1223am",
-    "1223pm",
     "1224am",
     "1224pm",
     "1229am",
     "1230pm"
    ],
-   "ret_since": -2.41,
+   "ret_since": -1.82,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
@@ -699,17 +499,16 @@
    "ticker": "036710",
    "name": "심텍홀딩스",
    "cap_tier": "small",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
     "1224am",
     "1224pm",
     "1228am",
     "1229am"
    ],
-   "ret_since": 1.06,
+   "ret_since": 1.6,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
@@ -722,61 +521,75 @@
    "ticker": "046970",
    "name": "우리로",
    "cap_tier": "small",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
     "1224am",
     "1224pm"
    ],
-   "ret_since": -2.29,
+   "ret_since": -2.01,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
-   "flow_days_after": 2,
+   "flow_days_after": 1,
    "flow_days_n": 3,
    "net_buy_days_5": 2,
    "tags": []
   },
   {
-   "ticker": "050890",
-   "name": "쏠리드",
+   "ticker": "048410",
+   "name": "현대바이오",
    "cap_tier": "mid",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
-    "1228pm",
-    "1229am"
+    "1224am",
+    "1230pm"
    ],
-   "ret_since": 0.27,
+   "ret_since": 2.37,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
-   "flow_days_after": 2,
+   "flow_days_after": 3,
    "flow_days_n": 3,
-   "net_buy_days_5": 2,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
-   "ticker": "065350",
-   "name": "신성델타테크",
+   "ticker": "060250",
+   "name": "NHN KCP",
    "cap_tier": "mid",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
-    "1223pm",
     "1224am",
     "1224pm",
-    "1228am",
-    "1228pm",
-    "1229am"
+    "1228am"
    ],
-   "ret_since": -2.7,
+   "ret_since": 2.01,
+   "ret_to": "20261229",
+   "ret_src": "daily_ohlc_j",
+   "ret_final": false,
+   "flow_days_after": 3,
+   "flow_days_n": 3,
+   "net_buy_days_5": 5,
+   "tags": []
+  },
+  {
+   "ticker": "060720",
+   "name": "KH바텍",
+   "cap_tier": "small",
+   "first_sent": "20261224",
+   "days_since": 4,
+   "listed_today": false,
+   "sent_runs": [
+    "1224am",
+    "1224pm"
+   ],
+   "ret_since": 27.54,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
@@ -786,18 +599,62 @@
    "tags": []
   },
   {
-   "ticker": "077500",
-   "name": "유니퀘스트",
-   "cap_tier": "small",
-   "first_sent": "20261223",
+   "ticker": "065350",
+   "name": "신성델타테크",
+   "cap_tier": "mid",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
+    "1224am",
+    "1224pm",
+    "1228am",
+    "1228pm",
+    "1229am"
+   ],
+   "ret_since": 0.42,
+   "ret_to": "20261229",
+   "ret_src": "daily_ohlc_j",
+   "ret_final": false,
+   "flow_days_after": 3,
+   "flow_days_n": 3,
+   "net_buy_days_5": 4,
+   "tags": []
+  },
+  {
+   "ticker": "073490",
+   "name": "LIG아큐버",
+   "cap_tier": "small",
+   "first_sent": "20261224",
+   "days_since": 4,
+   "listed_today": false,
+   "sent_runs": [
+    "1224pm",
+    "1228am",
+    "1228pm",
+    "1229am"
+   ],
+   "ret_since": -1.13,
+   "ret_to": "20261229",
+   "ret_src": "daily_ohlc_j",
+   "ret_final": false,
+   "flow_days_after": 3,
+   "flow_days_n": 3,
+   "net_buy_days_5": 3,
+   "tags": []
+  },
+  {
+   "ticker": "077500",
+   "name": "유니퀘스트",
+   "cap_tier": "small",
+   "first_sent": "20261224",
+   "days_since": 4,
+   "listed_today": false,
+   "sent_runs": [
     "1224am",
     "1229am"
    ],
-   "ret_since": 1.24,
+   "ret_since": -4.86,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
@@ -807,56 +664,39 @@
    "tags": []
   },
   {
-   "ticker": "079370",
-   "name": "제우스",
-   "cap_tier": "small",
-   "first_sent": "20261223",
+   "ticker": "092870",
+   "name": "엑시콘",
+   "cap_tier": "mid",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am"
+    "1224am",
+    "1229am"
    ],
-   "ret_since": 0.96,
+   "ret_since": 8.02,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
    "flow_days_after": 2,
    "flow_days_n": 3,
-   "net_buy_days_5": 3,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
-   "ticker": "089590",
-   "name": "제주항공",
+   "ticker": "108490",
+   "name": "로보티즈",
    "cap_tier": "mid",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am"
+    "1224pm",
+    "1229am",
+    "1230am",
+    "1230pm"
    ],
-   "ret_since": -1.66,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 1,
-   "flow_days_n": 3,
-   "net_buy_days_5": 1,
-   "tags": []
-  },
-  {
-   "ticker": "092870",
-   "name": "엑시콘",
-   "cap_tier": "mid",
-   "first_sent": "20261223",
-   "days_since": 4,
-   "listed_today": false,
-   "sent_runs": [
-    "1223am",
-    "1224am",
-    "1229am"
-   ],
-   "ret_since": 12.72,
+   "ret_since": 8.47,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
@@ -869,99 +709,34 @@
    "ticker": "108860",
    "name": "셀바스AI",
    "cap_tier": "small",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
-   "listed_today": true,
+   "listed_today": false,
    "sent_runs": [
-    "1223am",
-    "1223pm",
     "1224am",
     "1224pm",
     "1230pm"
    ],
-   "ret_since": 5.34,
+   "ret_since": 5.21,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
    "flow_days_after": 3,
    "flow_days_n": 3,
    "net_buy_days_5": 5,
-   "tags": []
-  },
-  {
-   "ticker": "121600",
-   "name": "나노신소재",
-   "cap_tier": "mid",
-   "first_sent": "20261223",
-   "days_since": 4,
-   "listed_today": false,
-   "sent_runs": [
-    "1223am"
-   ],
-   "ret_since": 15.04,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 2,
-   "flow_days_n": 3,
-   "net_buy_days_5": 2,
    "tags": []
   },
   {
    "ticker": "125490",
    "name": "한라캐스트",
    "cap_tier": "mid",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
     "1224am"
    ],
-   "ret_since": 10.39,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 3,
-   "flow_days_n": 3,
-   "net_buy_days_5": 4,
-   "tags": []
-  },
-  {
-   "ticker": "190510",
-   "name": "나무가",
-   "cap_tier": "small",
-   "first_sent": "20261223",
-   "days_since": 4,
-   "listed_today": true,
-   "sent_runs": [
-    "1223am",
-    "1224am",
-    "1224pm",
-    "1228am",
-    "1229am",
-    "1230pm"
-   ],
-   "ret_since": 1.88,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 2,
-   "flow_days_n": 3,
-   "net_buy_days_5": 4,
-   "tags": []
-  },
-  {
-   "ticker": "195940",
-   "name": "HK이노엔",
-   "cap_tier": "mid",
-   "first_sent": "20261223",
-   "days_since": 4,
-   "listed_today": false,
-   "sent_runs": [
-    "1223am"
-   ],
-   "ret_since": 2.21,
+   "ret_since": 4.55,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
@@ -971,45 +746,107 @@
    "tags": []
   },
   {
-   "ticker": "199430",
-   "name": "케이엔알시스템",
+   "ticker": "138080",
+   "name": "오이솔루션",
    "cap_tier": "small",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
-    "1223pm",
+    "1224am",
+    "1224pm",
+    "1229pm",
+    "1230am"
+   ],
+   "ret_since": 7.02,
+   "ret_to": "20261229",
+   "ret_src": "daily_ohlc_j",
+   "ret_final": false,
+   "flow_days_after": 1,
+   "flow_days_n": 3,
+   "net_buy_days_5": 2,
+   "tags": []
+  },
+  {
+   "ticker": "187660",
+   "name": "페니트리움바이오",
+   "cap_tier": "small",
+   "first_sent": "20261224",
+   "days_since": 4,
+   "listed_today": false,
+   "sent_runs": [
+    "1224am",
+    "1230pm"
+   ],
+   "ret_since": 0.61,
+   "ret_to": "20261229",
+   "ret_src": "daily_ohlc_j",
+   "ret_final": false,
+   "flow_days_after": 3,
+   "flow_days_n": 3,
+   "net_buy_days_5": 5,
+   "tags": []
+  },
+  {
+   "ticker": "190510",
+   "name": "나무가",
+   "cap_tier": "small",
+   "first_sent": "20261224",
+   "days_since": 4,
+   "listed_today": false,
+   "sent_runs": [
+    "1224am",
+    "1224pm",
+    "1228am",
+    "1229am",
+    "1230pm"
+   ],
+   "ret_since": -1.21,
+   "ret_to": "20261229",
+   "ret_src": "daily_ohlc_j",
+   "ret_final": false,
+   "flow_days_after": 1,
+   "flow_days_n": 3,
+   "net_buy_days_5": 3,
+   "tags": []
+  },
+  {
+   "ticker": "199430",
+   "name": "케이엔알시스템",
+   "cap_tier": "small",
+   "first_sent": "20261224",
+   "days_since": 4,
+   "listed_today": false,
+   "sent_runs": [
     "1224am",
     "1224pm",
     "1228am",
     "1228pm",
     "1229am"
    ],
-   "ret_since": 2.12,
+   "ret_since": 1.15,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
-   "flow_days_after": 2,
+   "flow_days_after": 3,
    "flow_days_n": 3,
-   "net_buy_days_5": 3,
+   "net_buy_days_5": 4,
    "tags": []
   },
   {
    "ticker": "232140",
    "name": "와이씨",
    "cap_tier": "mid",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
     "1224am",
     "1224pm",
     "1228am",
     "1229am"
    ],
-   "ret_since": -0.43,
+   "ret_since": -2.36,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
@@ -1022,11 +859,10 @@
    "ticker": "234340",
    "name": "헥토파이낸셜",
    "cap_tier": "small",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
     "1224am",
     "1224pm",
     "1228am",
@@ -1045,97 +881,82 @@
    "ticker": "253590",
    "name": "네오셈",
    "cap_tier": "mid",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
     "1224am",
     "1224pm"
    ],
-   "ret_since": 3.94,
+   "ret_since": -3.79,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
-   "flow_days_after": 1,
+   "flow_days_after": 0,
    "flow_days_n": 3,
    "net_buy_days_5": 2,
    "tags": []
   },
   {
-   "ticker": "281740",
-   "name": "레이크머티리얼즈",
+   "ticker": "290550",
+   "name": "디케이티",
    "cap_tier": "mid",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am"
+    "1224pm",
+    "1229am",
+    "1230am",
+    "1230pm"
    ],
-   "ret_since": 1.06,
+   "ret_since": 7.33,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
    "flow_days_after": 1,
    "flow_days_n": 3,
-   "net_buy_days_5": 2,
-   "tags": []
-  },
-  {
-   "ticker": "281820",
-   "name": "케이씨텍",
-   "cap_tier": "mid",
-   "first_sent": "20261223",
-   "days_since": 4,
-   "listed_today": false,
-   "sent_runs": [
-    "1223am"
-   ],
-   "ret_since": -8.58,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 2,
-   "flow_days_n": 3,
-   "net_buy_days_5": 4,
+   "net_buy_days_5": 3,
    "tags": []
   },
   {
    "ticker": "328130",
    "name": "루닛",
    "cap_tier": "mid",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
     "1224am"
    ],
-   "ret_since": -15.98,
-   "ret_to": "20261229",
-   "ret_src": "daily_ohlc_j",
-   "ret_final": false,
-   "flow_days_after": 2,
-   "flow_days_n": 3,
-   "net_buy_days_5": 3,
-   "tags": []
-  },
-  {
-   "ticker": "356860",
-   "name": "티엘비",
-   "cap_tier": "mid",
-   "first_sent": "20261223",
-   "days_since": 4,
-   "listed_today": true,
-   "sent_runs": [
-    "1223am",
-    "1230pm"
-   ],
-   "ret_since": 2.95,
+   "ret_since": 10.87,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
    "flow_days_after": 3,
+   "flow_days_n": 3,
+   "net_buy_days_5": 4,
+   "tags": []
+  },
+  {
+   "ticker": "348340",
+   "name": "뉴로메카",
+   "cap_tier": "small",
+   "first_sent": "20261224",
+   "days_since": 4,
+   "listed_today": false,
+   "sent_runs": [
+    "1224am",
+    "1224pm",
+    "1228am",
+    "1229am",
+    "1230pm"
+   ],
+   "ret_since": 5.88,
+   "ret_to": "20261229",
+   "ret_src": "daily_ohlc_j",
+   "ret_final": false,
+   "flow_days_after": 2,
    "flow_days_n": 3,
    "net_buy_days_5": 3,
    "tags": []
@@ -1144,63 +965,65 @@
    "ticker": "389500",
    "name": "에스비비테크",
    "cap_tier": "small",
-   "first_sent": "20261223",
+   "first_sent": "20261224",
    "days_since": 4,
    "listed_today": false,
    "sent_runs": [
-    "1223am",
     "1224am",
     "1224pm",
     "1228am",
     "1230am"
    ],
-   "ret_since": 4.45,
+   "ret_since": 4.34,
+   "ret_to": "20261229",
+   "ret_src": "daily_ohlc_j",
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 3,
+   "net_buy_days_5": 2,
+   "tags": []
+  },
+  {
+   "ticker": "457190",
+   "name": "이수스페셜티케미컬",
+   "cap_tier": "mid",
+   "first_sent": "20261224",
+   "days_since": 4,
+   "listed_today": false,
+   "sent_runs": [
+    "1224am",
+    "1224pm"
+   ],
+   "ret_since": 6.72,
+   "ret_to": "20261229",
+   "ret_src": "daily_ohlc_j",
+   "ret_final": false,
+   "flow_days_after": 2,
+   "flow_days_n": 3,
+   "net_buy_days_5": 2,
+   "tags": []
+  },
+  {
+   "ticker": "493280",
+   "name": "아이엠바이오로직스",
+   "cap_tier": "small",
+   "first_sent": "20261224",
+   "days_since": 4,
+   "listed_today": false,
+   "sent_runs": [
+    "1224pm",
+    "1230am"
+   ],
+   "ret_since": 11.18,
    "ret_to": "20261229",
    "ret_src": "daily_ohlc_j",
    "ret_final": false,
    "flow_days_after": 1,
    "flow_days_n": 3,
-   "net_buy_days_5": 2,
+   "net_buy_days_5": 1,
    "tags": []
   }
  ],
- "largecap_zone": [
-  {
-   "ticker": "247540",
-   "name": "에코프로비엠",
-   "disparity": 117.45346086598786,
-   "change_pct": 8.969465648854968,
-   "net_buy_days": 3,
-   "value": null,
-   "bar_date": "20261230"
-  },
-  {
-   "ticker": "012330",
-   "name": "현대모비스",
-   "disparity": 115.90582651595578,
-   "change_pct": 0.6507592190889477,
-   "net_buy_days": 5,
-   "value": null,
-   "bar_date": "20261230"
-  },
-  {
-   "ticker": "051910",
-   "name": "LG화학",
-   "disparity": 112.20606888476925,
-   "change_pct": 3.046594982078843,
-   "net_buy_days": 5,
-   "value": null,
-   "bar_date": "20261230"
-  },
-  {
-   "ticker": "005380",
-   "name": "현대차",
-   "disparity": 110.87902523933855,
-   "change_pct": 0.9508716323296307,
-   "net_buy_days": 4,
-   "value": null,
-   "bar_date": "20261230"
-  }
- ],
- "largecap_zone_sort": "disparity"
+ "largecap_zone": [],
+ "largecap_zone_sort": null
 }
