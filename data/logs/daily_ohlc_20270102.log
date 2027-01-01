@@ -1,0 +1,6 @@
+2027-01-01 16:20:38,389 [INFO] daily_ohlc — 시작 20261219~20270102 · shadow 414 · watchlist 1 · briefing 8 · sent 92 · lc 4 · unfinal 576 · 합집합 576 · 조회 162
+2027-01-01 16:21:05,246 [INFO] daily_ohlc — 진행 50/164 · 26초 · KIS 호출 50
+2027-01-01 16:21:32,008 [INFO] daily_ohlc — 진행 100/164 · 53초 · KIS 호출 100
+2027-01-01 16:21:58,949 [INFO] daily_ohlc — 진행 150/164 · 80초 · KIS 호출 150
+2027-01-01 16:22:06,451 [INFO] daily_ohlc — 조회 164 · kis_j 164 · fdr폴백 0 · 실패 0 · KIS 호출 164 · 88초
+2027-01-01 16:22:06,451 [INFO] daily_ohlc — OHLC 확정 전환 0행 · first_close 불일치 0 · 신규 0 · 확정값 변경 0
